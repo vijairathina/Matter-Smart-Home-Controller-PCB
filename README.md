@@ -2,7 +2,7 @@
   <img src="docs/github_header_banner.jpg" alt="Matter Smart Home Controller PCB — ESP32-C3 Modular Stackable Design" width="100%">
 </p>
 
-<h1 align="center">ESP32-C3 Modular Matter Smart Home Controller PCB</h1>
+<h1 align="center">Modular Matter Smart Home Controller PCB</h1>
 
 <p align="center">
   <strong>Open Hardware • EasyEDA Standard • 100% Through-Hole (Zero SMD) • Matter over Wi-Fi &amp; BLE 5.0 Ready</strong>
