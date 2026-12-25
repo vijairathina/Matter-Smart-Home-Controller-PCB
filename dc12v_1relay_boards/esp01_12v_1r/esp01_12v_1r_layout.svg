@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652 490" width="652" height="490" style="background:#0b1220;font-family:Consolas,Segoe UI,monospace">
+<text x="32" y="22" fill="#f8fafc" font-size="14" font-weight="bold">ESP-01 (ESP8266) 12V Input 1-Relay Mini (42.0×28.0 mm)</text>
+<rect x="32.0" y="58.0" width="588.0" height="392.0" rx="8" fill="#0d4f2f" stroke="#22c55e" stroke-width="2.2"/>
+<rect x="438.0" y="72.0" width="175.0" height="140.0" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-dasharray="4,3"/>
+<text x="525.5" y="135.0" fill="#7dd3fc" font-size="8" font-weight="bold" text-anchor="middle">RF KEEP-OUT</text>
+<circle cx="67.0" cy="93.0" r="29.400000000000002" fill="#ca8a04" fill-opacity="0.7" stroke="#fde047"/>
+<circle cx="67.0" cy="93.0" r="15.400000000000002" fill="#0b1220"/>
+<circle cx="585.0" cy="415.0" r="29.400000000000002" fill="#ca8a04" fill-opacity="0.7" stroke="#fde047"/>
+<circle cx="585.0" cy="415.0" r="15.400000000000002" fill="#0b1220"/>
+<rect x="56.5" y="82.5" width="105.0" height="147.0" rx="2" fill="#1e6b3a" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="109.0" y="159.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">J1</text>
+<rect x="56.5" y="231.6" width="105.0" height="212.8" rx="2" fill="#1e6b3a" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="109.0" y="341.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">J2</text>
+<rect x="165.0" y="226.0" width="266.0" height="210.0" rx="2" fill="#1a3c6e" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="298.0" y="334.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">K1</text>
+<rect x="193.0" y="121.0" width="70.0" height="56.0" rx="2" fill="#1a1a1a" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="228.0" y="152.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">U1</text>
+<rect x="274.2" y="111.2" width="75.6" height="75.6" rx="2" fill="#334155" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="312.0" y="152.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">L1</text>
+<rect x="349.8" y="124.5" width="86.8" height="49.0" rx="2" fill="#1a1a1a" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="393.2" y="152.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">U2</text>
+<rect x="428.9" y="79.0" width="200.2" height="252.0" rx="2" fill="#2563eb" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="529.0" y="208.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">U3</text>
+<rect x="434.5" y="334.5" width="63.0" height="35.0" rx="2" fill="#1a1a1a" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="466.0" y="355.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">Q1</text>
+<rect x="354.0" y="389.8" width="84.0" height="36.4" rx="2" fill="#1c1c1c" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="396.0" y="411.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">PASS</text>
+<rect x="440.1" y="390.5" width="177.8" height="35.0" rx="2" fill="#0284c7" fill-opacity="0.9" stroke="#f8fafc" stroke-width="1"/>
+<text x="529.0" y="411.0" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">J3</text>
+</svg>

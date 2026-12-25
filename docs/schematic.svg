@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" style="background:#0f172a;font-family:Segoe UI,Arial,sans-serif">
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6"/></pattern>
+</defs>
+<rect width="1400" height="920" fill="url(#grid)"/>
+<rect x="20" y="16" width="1360" height="54" rx="8" fill="#1e293b" stroke="#334155"/>
+<text x="40" y="42" fill="#f8fafc" font-size="20" font-weight="bold">ESP32-C3 Modular Matter Smart Home Controller — Complete Circuit Schematic</text>
+<text x="40" y="60" fill="#94a3b8" font-size="12">Rev 1.0 | 220–240V AC 50Hz Isolated | ESP32-C3-WROOM-02-N4 (Matter Wi-Fi + BLE) | 8mm Reinforced Isolation Barrier</text>
+<rect x="20" y="88" width="460" height="780" rx="8" fill="#450a0a" fill-opacity="0.22" stroke="#ef4444" stroke-dasharray="6,4" stroke-width="1.5"/>
+<text x="36" y="112" fill="#fca5a5" font-size="13" font-weight="bold">HIGH-VOLTAGE MAINS ZONE (220–240V AC, 50Hz)</text>
+<rect x="492" y="88" width="84" height="780" rx="6" fill="#422006" fill-opacity="0.35" stroke="#f59e0b" stroke-width="2"/>
+<text x="534" y="480" fill="#fcd34d" font-size="13" font-weight="bold" text-anchor="middle" transform="rotate(-90 534 480)">8.0 mm REINFORCED ISOLATION BARRIER (IEC 62368-1) + MILLED SLOTS</text>
+<rect x="588" y="88" width="792" height="780" rx="8" fill="#082f49" fill-opacity="0.22" stroke="#38bdf8" stroke-dasharray="6,4" stroke-width="1.5"/>
+<text x="606" y="112" fill="#7dd3fc" font-size="13" font-weight="bold">SELV LOW-VOLTAGE ZONE (5V DC / 3.3V DC ISOLATED)</text>
+<rect x="40" y="140" width="130" height="100" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+<text x="50" y="160" fill="#f8fafc" font-size="13" font-weight="bold">J1: AC INPUT</text>
+<text x="50" y="175" fill="#94a3b8" font-size="10">WJ500V-5.08-2P</text>
+<text x="50" y="194" fill="#e2e8f0" font-size="11">Pin 1: AC_L_IN</text>
+<text x="50" y="209" fill="#e2e8f0" font-size="11">Pin 2: AC_N</text>
+<text x="50" y="224" fill="#e2e8f0" font-size="11">300VAC / 16A</text>
+<rect x="205" y="130" width="120" height="72" rx="6" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+<text x="215" y="150" fill="#f8fafc" font-size="13" font-weight="bold">F1: FUSE</text>
+<text x="215" y="165" fill="#94a3b8" font-size="10">39212000000</text>
+<text x="215" y="184" fill="#e2e8f0" font-size="11">T2A 250VAC</text>
+<text x="215" y="199" fill="#e2e8f0" font-size="11">Slow-blow</text>
+<rect x="205" y="218" width="120" height="68" rx="6" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+<text x="215" y="238" fill="#f8fafc" font-size="13" font-weight="bold">RV1: MOV</text>
+<text x="215" y="253" fill="#94a3b8" font-size="10">V10D431K</text>
+<text x="215" y="272" fill="#e2e8f0" font-size="11">275VAC / 430V</text>
+<text x="215" y="287" fill="#e2e8f0" font-size="11">L-N Surge Clamp</text>
+<rect x="355" y="140" width="200" height="130" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="365" y="160" fill="#f8fafc" font-size="13" font-weight="bold">PS1: HLK-5M05</text>
+<text x="365" y="175" fill="#94a3b8" font-size="10">Hi-Link 5W Isolated AC-DC</text>
+<text x="365" y="194" fill="#e2e8f0" font-size="11">Pin 1: AC_L_FUSED (HV)</text>
+<text x="365" y="209" fill="#e2e8f0" font-size="11">Pin 2: AC_N (HV)</text>
+<text x="365" y="224" fill="#e2e8f0" font-size="11">Isolation: 3000 VAC</text>
+<text x="365" y="239" fill="#e2e8f0" font-size="11">Pin 3: +5V_RAW (SELV)</text>
+<text x="365" y="254" fill="#e2e8f0" font-size="11">Pin 4: GND (SELV)</text>
+<line x1="170" y1="175" x2="205" y2="165" stroke="#ef4444" stroke-width="2.5"/>
+<line x1="325" y1="165" x2="355" y2="175" stroke="#ef4444" stroke-width="2.5"/>
+<line x1="265" y1="202" x2="265" y2="218" stroke="#ef4444" stroke-width="2"/>
+<line x1="170" y1="215" x2="205" y2="245" stroke="#60a5fa" stroke-width="2.5"/>
+<line x1="325" y1="245" x2="355" y2="215" stroke="#60a5fa" stroke-width="2.5"/>
+<rect x="40" y="320" width="160" height="125" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+<text x="50" y="340" fill="#f8fafc" font-size="13" font-weight="bold">J2: AC OUTPUT</text>
+<text x="50" y="355" fill="#94a3b8" font-size="10">WJ500V-5.08-4P</text>
+<text x="50" y="374" fill="#e2e8f0" font-size="11">1: AC_L_RELAY_IN</text>
+<text x="50" y="389" fill="#e2e8f0" font-size="11">2: AC_L_LIGHT_OUT</text>
+<text x="50" y="404" fill="#e2e8f0" font-size="11">3: AC_L_FAN_OUT</text>
+<text x="50" y="419" fill="#e2e8f0" font-size="11">4: AC_N</text>
+<rect x="355" y="315" width="200" height="130" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="365" y="335" fill="#f8fafc" font-size="13" font-weight="bold">K1: G5LE-1-DC5</text>
+<text x="365" y="350" fill="#94a3b8" font-size="10">Omron SPDT 10A/250VAC</text>
+<text x="365" y="369" fill="#e2e8f0" font-size="11">COM: AC_L_RELAY_IN</text>
+<text x="365" y="384" fill="#e2e8f0" font-size="11">NO: AC_L_LIGHT_OUT</text>
+<text x="365" y="399" fill="#e2e8f0" font-size="11">NC: Unconnected</text>
+<text x="365" y="414" fill="#e2e8f0" font-size="11">Coil+: +5V (SELV)</text>
+<text x="365" y="429" fill="#e2e8f0" font-size="11">Coil-: RLY1_COIL_N</text>
+<line x1="200" y1="355" x2="355" y2="355" stroke="#ef4444" stroke-width="3"/>
+<line x1="200" y1="380" x2="355" y2="380" stroke="#fb923c" stroke-width="3"/>
+<rect x="40" y="495" width="145" height="105" rx="6" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+<text x="50" y="515" fill="#f8fafc" font-size="13" font-weight="bold">SNUBBER</text>
+<text x="50" y="530" fill="#94a3b8" font-size="10">R18 + C11 (X2)</text>
+<text x="50" y="549" fill="#e2e8f0" font-size="11">R18: 39Ω 2W</text>
+<text x="50" y="564" fill="#e2e8f0" font-size="11">C11: 100nF 275VAC</text>
+<text x="50" y="579" fill="#e2e8f0" font-size="11">EMI / dV/dt Clamp</text>
+<rect x="205" y="490" width="130" height="125" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+<text x="215" y="510" fill="#f8fafc" font-size="13" font-weight="bold">Q2: TRIAC</text>
+<text x="215" y="525" fill="#94a3b8" font-size="10">BTA16-600BWRG</text>
+<text x="215" y="544" fill="#e2e8f0" font-size="11">600V 16A Snubberless</text>
+<text x="215" y="559" fill="#e2e8f0" font-size="11">A1: AC_L_FUSED</text>
+<text x="215" y="574" fill="#e2e8f0" font-size="11">A2: AC_L_FAN_OUT</text>
+<text x="215" y="589" fill="#e2e8f0" font-size="11">G: TRIAC_GATE</text>
+<rect x="355" y="490" width="200" height="125" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="365" y="510" fill="#f8fafc" font-size="13" font-weight="bold">U2: MOC3053M</text>
+<text x="365" y="525" fill="#94a3b8" font-size="10">600V Random-Phase Opto</text>
+<text x="365" y="544" fill="#e2e8f0" font-size="11">6: MT2 via R16 360Ω</text>
+<text x="365" y="559" fill="#e2e8f0" font-size="11">4: Gate via R17 330Ω</text>
+<text x="365" y="574" fill="#e2e8f0" font-size="11">Iso: 4170 VAC</text>
+<text x="365" y="589" fill="#e2e8f0" font-size="11">1: Anode via R12 330Ω</text>
+<text x="365" y="604" fill="#e2e8f0" font-size="11">2: GND (SELV)</text>
+<line x1="185" y1="535" x2="205" y2="535" stroke="#fb923c" stroke-width="2"/>
+<line x1="335" y1="540" x2="355" y2="540" stroke="#fb923c" stroke-width="2"/>
+<line x1="180" y1="405" x2="270" y2="490" stroke="#fb923c" stroke-width="2" stroke-dasharray="5,4"/>
+<rect x="180" y="665" width="155" height="100" rx="6" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+<text x="190" y="685" fill="#f8fafc" font-size="13" font-weight="bold">ZC INPUT</text>
+<text x="190" y="700" fill="#94a3b8" font-size="10">R13 + R14</text>
+<text x="190" y="719" fill="#e2e8f0" font-size="11">R13: 33kΩ 1W (L)</text>
+<text x="190" y="734" fill="#e2e8f0" font-size="11">R14: 33kΩ 1W (N)</text>
+<text x="190" y="749" fill="#e2e8f0" font-size="11">~3.5mA RMS @ 230V</text>
+<rect x="355" y="660" width="200" height="115" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="365" y="680" fill="#f8fafc" font-size="13" font-weight="bold">U3: H11AA1</text>
+<text x="365" y="695" fill="#94a3b8" font-size="10">Bidirectional AC Opto</text>
+<text x="365" y="714" fill="#e2e8f0" font-size="11">1,2: AC via R13+R14</text>
+<text x="365" y="729" fill="#e2e8f0" font-size="11">Iso: 5300 VRMS</text>
+<text x="365" y="744" fill="#e2e8f0" font-size="11">5: ZC_IN (10k PU)</text>
+<text x="365" y="759" fill="#e2e8f0" font-size="11">4: GND (SELV)</text>
+<line x1="335" y1="715" x2="355" y2="715" stroke="#facc15" stroke-width="2"/>
+<rect x="615" y="130" width="190" height="135" rx="6" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+<text x="625" y="150" fill="#f8fafc" font-size="13" font-weight="bold">SELV 5V FILTER</text>
+<text x="625" y="165" fill="#94a3b8" font-size="10">F2 + D1 + C1</text>
+<text x="625" y="184" fill="#e2e8f0" font-size="11">F2: PTC 1.1A 16V</text>
+<text x="625" y="199" fill="#e2e8f0" font-size="11">D1: SS34 Schottky</text>
+<text x="625" y="214" fill="#e2e8f0" font-size="11">C1: 470µF 16V Bulk</text>
+<text x="625" y="229" fill="#e2e8f0" font-size="11">TP1: +5V Test Point</text>
+<rect x="835" y="130" width="205" height="135" rx="6" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+<text x="845" y="150" fill="#f8fafc" font-size="13" font-weight="bold">U1: TLV1117-33</text>
+<text x="845" y="165" fill="#94a3b8" font-size="10">3.3V / 800mA LDO</text>
+<text x="845" y="184" fill="#e2e8f0" font-size="11">In: +5V | Out: +3V3</text>
+<text x="845" y="199" fill="#e2e8f0" font-size="11">C2: 22µF 16V X5R</text>
+<text x="845" y="214" fill="#e2e8f0" font-size="11">C3: 100nF 50V X7R</text>
+<text x="845" y="229" fill="#e2e8f0" font-size="11">LED2+R3: PWR OK</text>
+<text x="845" y="244" fill="#e2e8f0" font-size="11">TP2:+3V3 | TP3:GND</text>
+<line x1="555" y1="185" x2="615" y2="185" stroke="#4ade80" stroke-width="2.5"/>
+<line x1="805" y1="185" x2="835" y2="185" stroke="#4ade80" stroke-width="2.5"/>
+<rect x="615" y="315" width="205" height="130" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="625" y="335" fill="#f8fafc" font-size="13" font-weight="bold">RLY1 DRIVER</text>
+<text x="625" y="350" fill="#94a3b8" font-size="10">Q1 (2N7002) + D4</text>
+<text x="625" y="369" fill="#e2e8f0" font-size="11">D4: 1N4148WS Flyback</text>
+<text x="625" y="384" fill="#e2e8f0" font-size="11">R10: 100Ω Gate</text>
+<text x="625" y="399" fill="#e2e8f0" font-size="11">R11: 10kΩ Pull-Down</text>
+<text x="625" y="414" fill="#e2e8f0" font-size="11">Default OFF at Boot!</text>
+<line x1="555" y1="395" x2="615" y2="395" stroke="#38bdf8" stroke-width="2"/>
+<rect x="615" y="495" width="205" height="95" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="625" y="515" fill="#f8fafc" font-size="13" font-weight="bold">FAN OPTO DRIVE</text>
+<text x="625" y="530" fill="#94a3b8" font-size="10">R12 + R15</text>
+<text x="625" y="549" fill="#e2e8f0" font-size="11">R12: 330Ω (~6.4mA)</text>
+<text x="625" y="564" fill="#e2e8f0" font-size="11">R15: 10kΩ Pull-Down</text>
+<text x="625" y="579" fill="#e2e8f0" font-size="11">Default OFF at Boot!</text>
+<line x1="555" y1="555" x2="615" y2="555" stroke="#38bdf8" stroke-width="2"/>
+<rect x="615" y="665" width="205" height="85" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="625" y="685" fill="#f8fafc" font-size="13" font-weight="bold">ZC PULL-UP</text>
+<text x="625" y="700" fill="#94a3b8" font-size="10">R19: 10kΩ -> +3V3</text>
+<text x="625" y="719" fill="#e2e8f0" font-size="11">100Hz Pulse @ 50Hz</text>
+<text x="625" y="734" fill="#e2e8f0" font-size="11">To ESP32-C3 IO6</text>
+<line x1="555" y1="710" x2="615" y2="710" stroke="#38bdf8" stroke-width="2"/>
+<rect x="865" y="300" width="265" height="290" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="875" y="320" fill="#38bdf8" font-size="13" font-weight="bold">U4: ESP32-C3-WROOM-02-N4</text>
+<text x="875" y="335" fill="#94a3b8" font-size="10">Wi-Fi 4 + BLE 5.0 | Matter Ready</text>
+<text x="875" y="354" fill="#e2e8f0" font-size="11">Pin 1  3V3  ← +3V3 Regulated</text>
+<text x="875" y="369" fill="#e2e8f0" font-size="11">Pin 2  EN   ← R1(10k)/C4(1µF)/SW1</text>
+<text x="875" y="384" fill="#e2e8f0" font-size="11">Pin 3  IO4  → RLY1_CTRL (Non-strap)</text>
+<text x="875" y="399" fill="#e2e8f0" font-size="11">Pin 4  IO5  → FAN_CTRL (Non-strap)</text>
+<text x="875" y="414" fill="#e2e8f0" font-size="11">Pin 5  IO6  ← ZC_IN (Zero-Cross)</text>
+<text x="875" y="429" fill="#e2e8f0" font-size="11">Pin 6  IO7  ↔ EXP_SDA / RLY2</text>
+<text x="875" y="444" fill="#e2e8f0" font-size="11">Pin 7  IO8  → STATUS_LED (Act-LOW)</text>
+<text x="875" y="459" fill="#e2e8f0" font-size="11">Pin 8  IO9  ← BOOT Button SW2</text>
+<text x="875" y="474" fill="#e2e8f0" font-size="11">Pin 10 IO10 ↔ EXP_SCL / RLY3</text>
+<text x="875" y="489" fill="#e2e8f0" font-size="11">Pin 11 RXD  ← UART0_RX (J4/J5)</text>
+<text x="875" y="504" fill="#e2e8f0" font-size="11">Pin 12 TXD  → UART0_TX (J4/J5)</text>
+<text x="875" y="519" fill="#e2e8f0" font-size="11">Pin 13 IO18 ↔ USB D- (R20 22Ω)</text>
+<text x="875" y="534" fill="#e2e8f0" font-size="11">Pin 14 IO19 ↔ USB D+ (R21 22Ω)</text>
+<text x="875" y="549" fill="#e2e8f0" font-size="11">Pin 9,15,19 → GND (Thermal Pad)</text>
+<line x1="820" y1="380" x2="865" y2="380" stroke="#38bdf8" stroke-width="2"/>
+<line x1="820" y1="540" x2="865" y2="420" stroke="#38bdf8" stroke-width="2"/>
+<line x1="820" y1="705" x2="865" y2="440" stroke="#a78bfa" stroke-width="2"/>
+<line x1="940" y1="265" x2="940" y2="300" stroke="#4ade80" stroke-width="2.5"/>
+<rect x="1165" y="300" width="195" height="145" rx="6" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="1175" y="320" fill="#f8fafc" font-size="13" font-weight="bold">J3: USB-C PROG</text>
+<text x="1175" y="335" fill="#94a3b8" font-size="10">TYPE-C-31-M-12</text>
+<text x="1175" y="354" fill="#e2e8f0" font-size="11">Native USB Serial/JTAG</text>
+<text x="1175" y="369" fill="#e2e8f0" font-size="11">D2: USBLC6-2SC6 ESD</text>
+<text x="1175" y="384" fill="#e2e8f0" font-size="11">D3: SS14 Backfeed OR</text>
+<text x="1175" y="399" fill="#e2e8f0" font-size="11">R20/R21: 22Ω D-/D+</text>
+<text x="1175" y="414" fill="#e2e8f0" font-size="11">R22/R23: 5.1kΩ CC1/2</text>
+<rect x="1165" y="470" width="195" height="105" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+<text x="1175" y="490" fill="#f8fafc" font-size="13" font-weight="bold">UI / DEBUG</text>
+<text x="1175" y="505" fill="#94a3b8" font-size="10">SW1, SW2, LED1</text>
+<text x="1175" y="524" fill="#e2e8f0" font-size="11">SW1: RESET (EN→GND)</text>
+<text x="1175" y="539" fill="#e2e8f0" font-size="11">SW2: BOOT (IO9→GND)</text>
+<text x="1175" y="554" fill="#e2e8f0" font-size="11">LED1: Blue Status (IO8)</text>
+<text x="1175" y="569" fill="#e2e8f0" font-size="11">LED2: Green 3.3V OK</text>
+<line x1="1130" y1="370" x2="1165" y2="370" stroke="#a78bfa" stroke-width="2"/>
+<rect x="865" y="625" width="265" height="130" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="875" y="645" fill="#f8fafc" font-size="13" font-weight="bold">J5: EXPANSION 2x6</text>
+<text x="875" y="660" fill="#94a3b8" font-size="10">Modular Relay / Sensor Bus</text>
+<text x="875" y="679" fill="#e2e8f0" font-size="11">+5V, +3V3, GND (x2)</text>
+<text x="875" y="694" fill="#e2e8f0" font-size="11">IO7 (SDA / RLY2), IO10 (SCL / RLY3)</text>
+<text x="875" y="709" fill="#e2e8f0" font-size="11">UART TX/RX, EN, BOOT</text>
+<text x="875" y="724" fill="#e2e8f0" font-size="11">Supports PCF8574/MCP23008</text>
+<text x="875" y="739" fill="#e2e8f0" font-size="11">for 4–16+ Extra Relays</text>
+<rect x="1165" y="625" width="195" height="130" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1175" y="645" fill="#f8fafc" font-size="13" font-weight="bold">J4 & J6 HEADERS</text>
+<text x="1175" y="660" fill="#94a3b8" font-size="10">UART + Ext Fan Ctrl</text>
+<text x="1175" y="679" fill="#e2e8f0" font-size="11">J4 (4P): 3V3, TX, RX, GND</text>
+<text x="1175" y="694" fill="#e2e8f0" font-size="11">  (3.3V Logic Only)</text>
+<text x="1175" y="709" fill="#e2e8f0" font-size="11">J6 (3P): 5V, IO7, GND</text>
+<text x="1175" y="724" fill="#e2e8f0" font-size="11">  (BLDC / PWM Ext Fan)</text>
+<line x1="995" y1="590" x2="995" y2="625" stroke="#22d3ee" stroke-width="2"/>
+<line x1="1130" y1="685" x2="1165" y2="685" stroke="#22d3ee" stroke-width="2"/>
+<rect x="20" y="880" width="1360" height="28" rx="4" fill="#1e293b"/>
+<text x="36" y="899" fill="#fbbf24" font-size="11">SAFETY NOTE: For PSC/universal AC fans only on triac output (Q2). Use J6 external controller for BLDC/inverter fans. Verify HLK-5M05 pin pitch &amp; agency compliance before production.</text>
+</svg>

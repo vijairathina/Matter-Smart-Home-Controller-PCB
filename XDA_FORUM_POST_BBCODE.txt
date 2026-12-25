@@ -1,0 +1,196 @@
+[SIZE=5][B]TL;DR[/B][/SIZE]
+I'm a software developer with zero formal PCB engineering background. Over a few intense evenings, I went from a blank screen to designing, iterating, getting rejected by a PCB fab, fixing my mistakes in [B]EasyEDA Standard[/B], and ordering real, manufacturable [B]2-layer Through-Hole PCBs[/B] — a [B]59.0 × 38.0 mm stackable B ↔ B pair[/B] supporting [B]Matter over Wi-Fi[/B], an [B]AC ceiling fan speed dimmer[/B], a [B]silent zero-cross AC Triac switch[/B], a [B]5V 10A relay[/B], plus [B]DHT11, LDR, reed switch, and jumper inputs[/B].
+
+Here is the full story — every pivot, every mistake, the circuits, the BOM, the real fabrication costs, and every lesson learned so you can build your own too.
+
+[QUOTE][B]IMPORTANT HIGH-VOLTAGE SAFETY DISCLAIMER[/B]
+This project interfaces with [B]220–240 V AC mains[/B], which can cause [B]fatal electric shock or fire[/B].
+[LIST]
+[*][B]Never[/B] use non-isolated power supplies (e.g., [ICODE]LNK304[/ICODE] or capacitive droppers) on boards with exposed pin headers or USB ports.
+[*][B]Always[/B] enclose mains-connected PCBs in a [B]non-conductive flame-retardant plastic enclosure[/B] (UL94 V-0).
+[*][B]Always[/B] protect the AC mains line with an appropriately rated [B]fuse and MOV[/B] upstream.
+[*]If you are not comfortable working with mains voltage, stick to the [B]5–12 V DC low-voltage relay board[/B] or consult a qualified electrician.
+[/LIST][/QUOTE]
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 1: The Goal — Why Build Instead of Buy?[/B][/SIZE]
+As a software developer, I wanted a [B]modular, Matter-compatible smart home controller[/B] that could:
+[LIST=1]
+[*]Run [B]ESP32-C3[/B] (Wi-Fi 4 + Bluetooth LE 5.0 commissioning — native [B]Matter over Wi-Fi[/B] ready).
+[*]Switch [B]AC lights[/B] and control the speed of a standard [B]AC ceiling fan[/B] (PSC motor).
+[*]Stay [B]small enough[/B] to hide behind a wall switch box.
+[*]Be [B]expandable[/B] with extra GPIOs and sensors (temperature/humidity, ambient light, door/window reed switch, manual switch).
+[*]Be [B]affordable to prototype and easy to hand-solder[/B] with a normal soldering iron.
+[/LIST]
+And honestly? I wanted to prove to myself that a software developer can go all the way from [I]"I want to control a light and a fan"[/I] to [B]uploading real Gerber files and receiving physical PCBs in the mail[/B].
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 2: Iteration Hell — How the Design Evolved[/B][/SIZE]
+Hardware is a lot like software: your [B]v1.0[/B] is almost always over-engineered, and your [B]real shipping version[/B] is way simpler and smarter.
+
+[TABLE]
+[TR][TH]Revision[/TH][TH]Board Size[/TH][TH]Key Idea[/TH][TH]Why It Changed[/TH][/TR]
+[TR][TD][B]Rev 1.0 (Full)[/B][/TD][TD][ICODE]105 × 75 mm[/ICODE][/TD][TD]ESP32-C3-WROOM-02, HLK-5M05 (5W), Omron relay, BTA16 triac, USB-C, splittable 3-module panel[/TD][TD]Too big & pricey for first build; 105 mm broke the < 100×100 mm fab promo tier[/TD][/TR]
+[TR][TD][B]Rev 1.1 (Cost-Opt)[/B][/TD][TD][ICODE]98 × 75 mm[/ICODE][/TD][TD]HLK-PM01 (3W), Hongfa relay, BTA08, SMD optos (MOC3052SM/EL814S), DNP optional headers[/TD][TD]Better cost (~$7.05 BOM), still large[/TD][/TR]
+[TR][TD][B]Rev 2.0 (Mini)[/B][/TD][TD][ICODE]65 × 45 mm[/ICODE][/TD][TD]ESP32-C3-MINI-1, 6-pad pogo strip[/TD][TD]63% smaller — but SMT machine assembly cost ₹4,500 for 5 boards![/TD][/TR]
+[TR][TD][B]12V 1-Relay (DIY THT)[/B][/TD][TD][ICODE]52 × 32 mm[/ICODE][/TD][TD][B]Zero SMD![/B] Plug-in ESP32-C3 SuperMini + buck module + 1× relay[/TD][TD][B]First real EasyEDA order![/B] 0 DRC Errors, easy manual soldering[/TD][/TR]
+[TR][TD][B]AC Fan + 2× Light SSR[/B][/TD][TD][ICODE]90 × 62 mm[/ICODE][/TD][TD]100% relay-free solid-state (HLK-PM01 + H11AA1M + MOC3052M + 2× MOC3063M)[/TD][TD]Great standalone board, wanted something more compact & modular[/TD][/TR]
+[TR][TD][B]Final Stackable Pair (B ↔ B)[/B][/TD][TD][B][ICODE]59 × 38 mm[/ICODE] (×2)[/B][/TD][TD][B]Board 1:[/B] Host (ESP32-C3 + 5V Relay + Sensors) | [B]Board 2:[/B] 2-Ch AC (Fan Dimmer + Triac Switch + ZCD)[/TD][TD][B]Best of everything![/B] Identical size, identical 4× M3 holes, direct plug-in 1×5 bus[/TD][/TR]
+[/TABLE]
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 3: The Brutal Fab Rejection That Taught Me Everything[/B][/SIZE]
+My first mistake was classic software-developer thinking: [I]"Why learn an EDA GUI when I can just write a Python script to generate RS-274X Gerber files?"[/I]
+
+The PCB manufacturer's engineering team politely hit me with reality:
+[QUOTE][I]"Dear Sir/Madam, we found errors on the attached Gerber and it is not manufacturable one!! Kindly use EasyEDA / KiCad / Eagle or Altium tools for PCB layout creations!!"[/I]
+
+[I]"It looks like a painting!! Gerbers are a bit different! It should contain Copper Layer, Drill Charts, CNC drill information, Clear Size, Mount Hole Positions, Fab Layer and Fab Specifications!!"[/I][/QUOTE]
+
+[B]Lesson #1:[/B] Scripted geometry ≠ manufacturable PCB. Real EDA tools like [B]EasyEDA Standard[/B] (runs right in the browser, zero install!) generate:
+[LIST]
+[*]Verified manufacturer/LCSC [B]footprints[/B] with exact hole sizes and annular rings
+[*]Netlist-linked [B]copper traces[/B] and proper clearances
+[*]Native [B]Design Rule Checks (DRC)[/B]
+[*]Real [B]CNC Excellon [ICODE].DRL[/ICODE] drill charts[/B] and [B]Fab/Document layers ([ICODE].GDL[/ICODE])[/B]
+[/LIST]
+Moving straight into [B]EasyEDA Standard[/B] changed everything overnight. Every board after that passed with [B]0 DRC Errors[/B].
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 4: Board #1 Ordered — The 52 × 32 mm DIY 1-Relay Board[/B][/SIZE]
+Before tackling mains AC, I wanted a cheap, fast win to test ordering and hand-soldering.
+[LIST]
+[*][B]Size:[/B] [ICODE]52.0 × 32.0 mm[/ICODE], 2-layer, [B]100% Through-Hole (47 PTH holes, 0 SMD, 0 vias)[/B]
+[*][B]Parts:[/B] ESP32-C3 SuperMini ([ICODE]U3[/ICODE]), MP1584 buck converter ([ICODE]U1[/ICODE]), SRD-05VDC-SL-C relay ([ICODE]K1[/ICODE]), BC337-40 NPN transistor ([ICODE]Q1[/ICODE]), 1N5822 Schottky ([ICODE]D1[/ICODE]), 1N4007 flyback ([ICODE]D2[/ICODE]), 1kΩ ([ICODE]R1[/ICODE]), 10kΩ default-OFF pull-down ([ICODE]R2[/ICODE]), KF301 screw terminals ([ICODE]J1[/ICODE]/[ICODE]J2[/ICODE]), 1×6 spare GPIO header ([ICODE]J3[/ICODE]).
+[/LIST]
+
+[B]The "Oops" Moments I Caught (So You Don't Have To):[/B]
+[LIST=1]
+[*][B]Never use AMS1117 5V at 12 V input.[/B] At 175 mA (ESP32-C3 + relay coil), a linear regulator burns [B]~1.15 W[/B] as heat (90–110 °C!). A switching [B]MP1584 buck[/B] wastes only [B]~0.10 W[/B] and stays cool.
+[*][B]Never use a PNP transistor (BC557) in an NPN spot (Q1).[/B] And for a relay coil drawing ~120 mA, [B]BC337-40[/B] (800 mA, identical C-B-E pinout) is way better than BC547B (100 mA max).
+[*][B]3V vs 5V relay coils:[/B] When SRD-03VDC went out of stock, I safely switched to a [B]5V relay[/B] by trimming the MP1584 to [B]exact 5.00 V[/B], [B]leaving the ESP32-C3's 3V3 pin disconnected[/B], and jumping 5.00 V straight to the SuperMini's [B]5V pin[/B].
+[*][B]DRC = 0 ≠ Zero Physical Overlap![/B] EasyEDA checks copper clearance, not colliding plastic boxes — I spotted two tight spots ([ICODE]Q1[/ICODE] and [ICODE]R1[/ICODE] near [ICODE]K1[/ICODE]) after rendering, easily solved by raising the leads slightly during hand-soldering.
+[/LIST]
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 5: The Main Event — Modular B ↔ B Stackable Pair (59.0 × 38.0 mm)[/B][/SIZE]
+Once I saw how fast and clean EasyEDA Standard was, I returned to my original goal: [B]Matter-over-Wi-Fi control of an AC Ceiling Fan + AC Lights + Sensors[/B].
+
+I designed [B]two identical 59.0 × 38.0 mm PCBs[/B] with [B]identical 4× M3 (Ø 3.2 mm NPTH) corner holes[/B] ([ICODE](3.5, 3.5), (55.5, 3.5), (3.5, 34.5), (55.5, 34.5)[/ICODE]) that stack [B]B ↔ B (solder-side-to-solder-side)[/B] using [B]nylon M3 standoffs[/B] and an insulating barrier sheet:
+
+[CODE]          Side A (Components UP)     <-- Host: ESP32-C3, 5V Relay, DHT11, LDR, J_SW, J_REED
+    ================================     Host PCB  (59.0 x 38.0 mm)
+          Side B (Solder DOWN)       |
+             [10-12 mm Nylon         |   <-- Insulating sheet (Kapton / Mylar / FR-4)
+              M3 Standoffs]          |       with cutout ONLY for 1x5 SELV header!
+          Side B (Solder UP)         |
+    ================================     Dimmer PCB (59.0 x 38.0 mm, FLIPPED)
+          Side A (Components DOWN)   <-- Dimmer: U1-U3 Optos, Q1-Q2 Triacs, AC IN/OUT[/CODE]
+
+[B]Exact Mirror Math (1×5 Direct Plug-and-Play Bus — Zero Crossed Wires!):[/B]
+When you flip the Dimmer PCB horizontally around the center ([ICODE]X_dimmer = 59.0 − X_host[/ICODE], [ICODE]Y_dimmer = Y_host[/ICODE]), every pin lines up [B]1-to-1 straight through[/B]:
+
+[TABLE]
+[TR][TH]Pin[/TH][TH]Y Pos[/TH][TH]Host J_BUS (X = 52.00 mm)[/TH][TH]Dimmer J3 (X = 7.00 mm)[/TH][TH]X_host + X_dimmer[/TH][TH]Function[/TH][/TR]
+[TR][TD]1[/TD][TD]13.92 mm[/TD][TD]GND[/TD][TD]GND[/TD][TD][B]59.00 mm[/B][/TD][TD]Common SELV ground[/TD][/TR]
+[TR][TD]2[/TD][TD]16.46 mm[/TD][TD]+5V[/TD][TD]VCC[/TD][TD][B]59.00 mm[/B][/TD][TD]Regulated 5 V supply[/TD][/TR]
+[TR][TD]3[/TD][TD]19.00 mm[/TD][TD]ZVC (GPIO6)[/TD][TD]ZVC[/TD][TD][B]59.00 mm[/B][/TD][TD]100 Hz zero-cross pulse[/TD][/TR]
+[TR][TD]4[/TD][TD]21.54 mm[/TD][TD]DAT1 (GPIO4)[/TD][TD]DAT (CH1)[/TD][TD][B]59.00 mm[/B][/TD][TD][B]CH1:[/B] AC Ceiling Fan dimmer[/TD][/TR]
+[TR][TD]5[/TD][TD]24.08 mm[/TD][TD]DAT2 (GPIO5)[/TD][TD]DAT2 (CH2)[/TD][TD][B]59.00 mm[/B][/TD][TD][B]CH2:[/B] Silent Zero-Cross Triac switch[/TD][/TR]
+[/TABLE]
+
+[B]Board 1: Host_ESP32C3_5V (59.0 × 38.0 mm · 17 THT Parts · 0 DRC Errors)[/B]
+[LIST]
+[*][B]MCU:[/B] ESP32-C3 SuperMini ([ICODE]U1[/ICODE]) — Wi-Fi 4 + BLE 5.0 (Matter over Wi-Fi ready!)
+[*][B]Clean 5V DC Input (J1):[/B] All AC parts removed from the host board so the controller stays safe.
+[*][B]Built-in 5V 10A Relay (K1 + J2):[/B] Driven by BC337-40 ([ICODE]Q1[/ICODE]), 1N4007 flyback ([ICODE]D1[/ICODE]), 1kΩ ([ICODE]R1[/ICODE]), and 10kΩ default-OFF pull-down ([ICODE]R2[/ICODE]) on [ICODE]GPIO10[/ICODE]. Also switches 12V DC solenoid valves!
+[*][B]Dedicated Sensor & Switch Ports (all 3.3V safe):[/B] [ICODE]J_DHT[/ICODE] (DHT11, GPIO1 + 10kΩ pull-up), [ICODE]J_LDR[/ICODE] (LDR, GPIO0/ADC1_CH0 + 10kΩ divider), [ICODE]J_SW[/ICODE] (top-left corner switch, GPIO3 + GND), [ICODE]J_REED[/ICODE] (magnetic reed switch, GPIO7 + GND).
+[*][B]All Spare GPIOs Broken Out:[/B] [ICODE]J_SPARE[/ICODE] (1×4) + [ICODE]J_GPIO2[/ICODE] (1×6).
+[*][B]Routing:[/B] 63/63 connections (100.00%, 2 vias, [B]DRC Errors: 0[/B]).
+[/LIST]
+
+[B]Board 2: AC_Dimmer_2Ch (59.0 × 38.0 mm · 19 THT Parts · 0 DRC Errors)[/B]
+[LIST]
+[*][B]Upgraded from MOC3021 (400 V) → MOC3052M / MOC3063M (600 V):[/B] 240 V AC + 10% peaks at [B]373 V[/B] — 600 V optotriacs and BTA08-600BW (600 V / 8 A snubberless) give over 220 V of margin.
+[*][B]CH1 — AC Ceiling Fan Dimmer:[/B] MOC3052M random-phase optotriac + BTA08-600BW synced to H11AA1M bidirectional AC zero-cross detector (5300 VRMS isolation).
+[*][B]CH2 — Silent Zero-Cross Triac Light Switch:[/B] MOC3063M zero-cross optotriac + BTA08-600BW — zero clicking, zero arcing!
+[*][B]Default-OFF Safety:[/B] 10kΩ pull-downs ([ICODE]R6[/ICODE], [ICODE]R11[/ICODE]) keep both AC channels OFF during boot, reset, or disconnect.
+[*][B]Unbroken Center Isolation Column:[/B] U1, U2, and U3 aligned straight down the middle (SELV LEFT, HV RIGHT, 7.62 mm DIP-6 barrier).
+[*][B]Routing:[/B] 50/50 connections (100.00%, 1 via, [B]DRC Errors: 0[/B]).
+[/LIST]
+[I]Note: Triac phase-angle dimming (CH1) works with PSC / shaded-pole / universal AC ceiling fans and resistive lamps — NOT BLDC / inverter / RF-remote fans.[/I]
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 6: Why I Chose External Isolated 5V PSU Over LNK304[/B][/SIZE]
+I briefly looked at a popular blog schematic using [B]LNK304[/B] for a transformerless 220 V AC → 5 V DC supply. [B]Hard nope.[/B] A transformerless LNK304 buck is [B]non-isolated[/B] — its 5 V and GND rails sit directly at lethal mains voltage. Always use a [B]transformer-isolated 220 V → 5 V module[/B] (e.g., HLK-PM01, HLK-2M05, or an insulated 5 V 700 mA flyback SMPS) with an upstream fuse + 275 V AC MOV.
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 7: Real Fabrication & Cost Breakdown (India)[/B][/SIZE]
+Live instant quotes checked for [B]5 bare PCBs[/B] (2-layer FR-4, 1.6 mm, 1 oz Cu, Green HASL):
+
+[TABLE]
+[TR][TH]Manufacturer[/TH][TH]5 pcs Bare PCB[/TH][TH]Shipping & Tax[/TH][TH]Lead Time[/TH][TH]Notes[/TH][/TR]
+[TR][TD][B]LionCircuits[/B][/TD][TD]₹800 (40×28 mm) / ₹958 (65×45 mm)[/TD][TD]+18% GST + domestic courier[/TD][TD]4–5 WD[/TD][TD]Fastest & lowest landed cost in India[/TD][/TR]
+[TR][TD][B]INDiPCB[/B][/TD][TD]₹999 (3 pcs: ₹699)[/TD][TD]₹1,272 all-in (incl. ₹79 ship + 18% GST)[/TD][TD]6 WD[/TD][TD]Needs ≥ 0.5 mm drill / ≥ 0.25 mm trace on Offer tier[/TD][/TR]
+[TR][TD][B]PCB Power Market[/B][/TD][TD]₹3,490 (65×45 mm)[/TD][TD]₹4,118 all-in (free freight + GST)[/TD][TD]7 WD[/TD][TD]ISO/UL industrial grade, free e-test[/TD][/TR]
+[TR][TD][B]JLCPCB[/B][/TD][TD]$2.10 (40×28 mm)[/TD][TD]+$9.50 UPS + customs/IGST/KYC extra[/TD][TD]7–10+ WD[/TD][TD]Cheap sticker price, customs hassle for 5 pcs[/TD][/TR]
+[/TABLE]
+
+[B]The Biggest Cost Surprise: Machine Assembly vs DIY[/B]
+[LIST]
+[*]Automated SMT Assembly (5 pcs) in India: [B]₹4,500+[/B] just for setup + stencil (₹900/board!).
+[*]My solution: Go [B]100% Through-Hole (Zero SMD)[/B], order bare PCBs only (~₹800–₹958), buy parts locally, and hand-solder in 15 minutes!
+[/LIST]
+
+[TABLE]
+[TR][TH]Stackable Module[/TH][TH]Est. DIY Parts (India)[/TH][/TR]
+[TR][TD][B]AC_Dimmer_2Ch[/B] (U1–U3, Q1–Q2, R1–R11, J1–J3)[/TD][TD]~₹190 – ₹240[/TD][/TR]
+[TR][TD][B]Host_ESP32C3_5V[/B] (ESP32-C3 SuperMini, K1, Q1, D1, R1–R4, headers)[/TD][TD]~₹330 – ₹390[/TD][/TR]
+[TR][TD][B]External Isolated 5V PSU[/B] (HLK-2M05 / HLK-PM01 / bare flyback)[/TD][TD]~₹60 – ₹150[/TD][/TR]
+[TR][TD][B]Total Smart Home Controller[/B] (1× Fan + 1× SSR Light + 1× 10A Relay + DHT11 + LDR + Reed)[/TD][TD][B]~₹580 – ₹780 / unit[/B] (+ bare PCB share)[/TD][/TR]
+[/TABLE]
+
+[HR][/HR]
+
+[SIZE=5][B]Chapter 8: What I Learned (Tips for Fellow Software Devs)[/B][/SIZE]
+[LIST=1]
+[*][B]Skip scripting Gerbers — go straight to EasyEDA Standard or KiCad.[/B] You'll save days and your fab will accept the ZIP.
+[*][B]Treat DRC = 0 like a compiler pass, not a QA pass.[/B] It catches copper shorts, not colliding plastic boxes or tight lead holes.
+[*][B]Never compromise on mains isolation.[/B] Always use an isolated 5 V SMPS and 600 V optotriacs.
+[*][B]Always add 10 kΩ pull-downs on relay/triac GPIOs.[/B] Every output stays safely OFF during boot, reset, or flashing.
+[*][B]Avoid strapping pins (GPIO2 / GPIO8 / GPIO9 on ESP32-C3)[/B] for relays, triacs, or reed switches.
+[*][B]Stacking two 59 × 38 mm boards B ↔ B[/B] makes the design modular, easy to debug, and easy to upgrade (e.g., ESP32-C6 for Matter over Thread later!).
+[/LIST]
+
+[HR][/HR]
+
+[SIZE=5][B]Quick Pinout Cheat Sheet (Firmware Ready!)[/B][/SIZE]
+[TABLE]
+[TR][TH]ESP32-C3 Pin[/TH][TH]Net[/TH][TH]Connected To[/TH][TH]Firmware Mode[/TH][/TR]
+[TR][TD]GPIO0[/TD][TD]IO0[/TD][TD]J_LDR (10kΩ divider) + J_SPARE.1[/TD][TD]ADC1_CH0 (analog input)[/TD][/TR]
+[TR][TD]GPIO1[/TD][TD]IO1[/TD][TD]J_DHT (10kΩ pull-up) + J_SPARE.2[/TD][TD]DHT11 data[/TD][/TR]
+[TR][TD]GPIO3[/TD][TD]IO3[/TD][TD]J_SW (top-left corner) + J_GPIO2.2[/TD][TD]INPUT_PULLUP[/TD][/TR]
+[TR][TD]GPIO4[/TD][TD]DAT1[/TD][TD]J_BUS.4 → Dimmer [B]CH1 (Fan/Dimmer)[/B][/TD][TD]Output (phase-angle pulse)[/TD][/TR]
+[TR][TD]GPIO5[/TD][TD]DAT2[/TD][TD]J_BUS.5 → Dimmer [B]CH2 (Light Switch)[/B][/TD][TD]Output (HIGH = ON, LOW = OFF)[/TD][/TR]
+[TR][TD]GPIO6[/TD][TD]ZVC[/TD][TD]J_BUS.3 ← Dimmer U2 (H11AA1M)[/TD][TD]Interrupt (100 Hz @ 50 Hz)[/TD][/TR]
+[TR][TD]GPIO7[/TD][TD]DAT3[/TD][TD]J_REED (top-right bay) + J_SPARE.3[/TD][TD]INPUT_PULLUP[/TD][/TR]
+[TR][TD]GPIO10[/TD][TD]RLY_CTL[/TD][TD]Host [B]K1 (5V 10A Relay)[/B][/TD][TD]Output (HIGH = ON, LOW = OFF)[/TD][/TR]
+[/TABLE]
+
+[HR][/HR]
+
+[SIZE=5][B]Next Steps[/B][/SIZE]
+[LIST]
+[*]Flash [B]ESPHome / ESP-Matter[/B] firmware with BLE commissioning, phase-angle ceiling fan timer ISR, DHT11/LDR telemetry, and reed-switch automation.
+[*]Design a [B]3D-printed flame-retardant enclosure[/B] with vents and cable strain relief.
+[*]Build a drop-in [B]ESP32-C6 (Matter over Thread)[/B] host board later!
+[/LIST]
+
+[I]Built with curiosity, EasyEDA Standard, a soldering iron, and way too many DRC checks. Happy to answer any questions if another dev wants to try their first PCB![/I]

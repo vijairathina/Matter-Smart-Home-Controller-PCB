@@ -1,0 +1,13 @@
+Designator,Mid X,Mid Y,Rotation,Layer,Mount
+J1,4.200mm,21.800mm,0,Top,THT
+J2,4.200mm,9.000mm,0,Top,THT
+K1,16.000mm,9.200mm,0,Top,THT
+Q_REV,10.000mm,23.000mm,0,Top,SMD
+U1,15.000mm,22.800mm,0,Top,SMD
+L1,20.000mm,22.800mm,0,Top,SMD
+U2,24.200mm,22.800mm,0,Top,SMD
+U3,33.000mm,18.800mm,0,Top,SMD
+Q1,25.200mm,8.400mm,0,Top,SMD
+D2,29.200mm,8.400mm,0,Top,SMD
+PASS,34.000mm,8.400mm,0,Top,SMD
+J3,31.800mm,3.000mm,0,Top,SMD

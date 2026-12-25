@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ESP32-C3 Modular Matter Smart Home Controller — 3D PCB Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b1120; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+  #hud { position: fixed; top: 14px; left: 16px; background: rgba(15,23,42,0.88); border: 1px solid #334155;
+          border-radius: 10px; padding: 12px 16px; max-width: 350px; backdrop-filter: blur(8px); z-index: 10; }
+  #hud h1 { font-size: 15px; margin-bottom: 4px; color: #f8fafc; }
+  #hud p { font-size: 11px; color: #94a3b8; line-height: 1.4; }
+  .btns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px;
+            padding: 5px 10px; font-size: 11px; cursor: pointer; }
+  button:hover { background: #334155; }
+  #info { position: fixed; bottom: 16px; left: 16px; background: rgba(15,23,42,0.92); border: 1px solid #334155;
+           border-radius: 8px; padding: 10px 14px; font-size: 12px; max-width: 440px; min-height: 44px; z-index: 10; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <h1>ESP32-C3 Modular Matter Smart Home Controller</h1>
+  <p>Rev 1.0 • 105.0 × 75.0 × 1.6 mm • 2-Layer FR-4<br>
+     Drag to orbit • Scroll to zoom • Click buttons for preset views</p>
+  <div class="btns">
+    <button onclick="setView(-0.65, 0.72, 1.0)">Isometric</button>
+    <button onclick="setView(0, 0.02, 1.05)">Top</button>
+    <button onclick="setView(0, 3.05, 1.05)">Bottom</button>
+    <button onclick="setView(-1.2, 0.95, 1.05)">HV Side</button>
+    <button onclick="setView(0.95, 0.90, 1.05)">RF/SELV Side</button>
+  </div>
+</div>
+<div id="info">Drag to rotate the 3D PCB model. Milled yellow-edged slots mark the 8.0 mm reinforced isolation barrier.</div>
+<canvas id="c"></canvas>
+<script>
+const DATA = {"board": {"w": 105.0, "h": 75.0, "t": 1.6}, "slots": [["SLOT_PSU_ISO", 49.0, 10.0, 2.0, 18.0], ["SLOT_RLY_ISO", 49.0, 31.0, 2.0, 13.0], ["SLOT_OPTO_ISO", 49.0, 47.0, 2.0, 12.0], ["SLOT_ZC_ISO", 49.0, 61.5, 2.0, 8.5]], "keepout": [87.0, 5.0, 105.0, 25.0], "holes": [["MH1", 4.5, 4.5, 3.2, 6.2], ["MH2", 44.5, 4.5, 3.2, 6.2], ["MH3", 4.5, 70.5, 3.2, 6.2], ["MH4", 44.5, 70.5, 3.2, 6.2], ["MH5", 55.5, 4.5, 3.2, 6.2], ["MH6", 83.0, 4.5, 3.2, 6.2], ["MH7", 55.5, 70.5, 3.2, 6.2], ["MH8", 100.5, 70.5, 3.2, 6.2]], "components": [{"ref": "J1", "value": "AC_IN_230V", "mpn": "WJ500V-5.08-2P", "rating": "300V AC, 16A, 5.08mm pitch", "zone": "HV", "desc": "2-pin Mains AC Input Terminal (L, N)", "x": 9.0, "y": 14.0, "rot": 90, "w": 11.2, "h": 8.2, "z": 10.5, "color": "#1e6b3a"}, {"ref": "F1", "value": "T2A_250VAC", "mpn": "39212000000", "rating": "2A Slow-Blow, 250V AC, 65A breaking", "zone": "HV", "desc": "Input Mains Fuse (Live path, PSU + control protection)", "x": 19.0, "y": 11.0, "rot": 0, "w": 8.5, "h": 4.0, "z": 8.0, "color": "#8c2d19"}, {"ref": "RV1", "value": "MOV_275VAC_10D", "mpn": "V10D431K", "rating": "275V RMS / 430V varistor, 10mm disc, 2.5kA surge", "zone": "HV", "desc": "MOV Surge Protection across L-N (after fuse F1)", "x": 19.0, "y": 19.5, "rot": 0, "w": 11.5, "h": 4.5, "z": 13.0, "color": "#1d4e89"}, {"ref": "PS1", "value": "HLK-5M05", "mpn": "HLK-5M05", "rating": "90-264VAC in, 5V DC / 1A (5W) out, 3000VAC isolation", "zone": "ISO", "desc": "Certified Isolated AC-to-DC Power Module (UL/CE)", "x": 45.0, "y": 18.0, "rot": 0, "w": 38.0, "h": 23.0, "z": 18.0, "color": "#20262e"}, {"ref": "K1", "value": "G5LE-1-DC5", "mpn": "G5LE-1-DC5", "rating": "Coil 5VDC/79.4mA; Contacts 10A 250VAC resistive", "zone": "ISO", "desc": "SPDT Isolated Light ON/OFF Power Relay", "x": 45.0, "y": 37.5, "rot": 0, "w": 22.5, "h": 16.5, "z": 19.0, "color": "#1a3c6e"}, {"ref": "J2", "value": "AC_OUT_LIGHT_FAN", "mpn": "WJ500V-5.08-4P", "rating": "300V AC, 16A, 5.08mm pitch", "zone": "HV", "desc": "4-pin AC Output Terminal (RLY_L_IN, LIGHT_OUT, FAN_OUT, N_OUT)", "x": 9.0, "y": 46.0, "rot": 90, "w": 21.5, "h": 8.2, "z": 10.5, "color": "#1e6b3a"}, {"ref": "U2", "value": "MOC3053M", "mpn": "MOC3053M", "rating": "600V VDRM random-phase optotriac, IFT <= 5mA, 4170VAC iso", "zone": "ISO", "desc": "Isolated Random-Phase Triac Driver (Phase-Angle Fan Control)", "x": 50.0, "y": 53.0, "rot": 180, "w": 9.8, "h": 7.6, "z": 4.2, "color": "#1f1f1f"}, {"ref": "Q2", "value": "BTA16-600BWRG", "mpn": "BTA16-600BWRG", "rating": "600V VDRM, 16A RMS, Snubberless 3Q, Insulated Tab (2500VRMS)", "zone": "HV", "desc": "Power Triac for Compatible AC Fan Motors (PSC/Universal)", "x": 26.0, "y": 50.0, "rot": 0, "w": 10.4, "h": 4.6, "z": 15.8, "color": "#262626"}, {"ref": "R16", "value": "360R_1W", "mpn": "CF14JT360R", "rating": "360 Ohm, 1W, 350V working", "zone": "HV", "desc": "Triac Opto-Driver Current Limit Resistor (MT2 -> MOC3053M)", "x": 36.0, "y": 51.0, "rot": 0, "w": 10.5, "h": 3.0, "z": 3.0, "color": "#c9a66b"}, {"ref": "R17", "value": "330R_0.5W", "mpn": "MFR-25FBF52-330R", "rating": "330 Ohm, 0.5W", "zone": "HV", "desc": "Triac Gate Drive / Bleed Resistor (A1 - G)", "x": 36.0, "y": 55.5, "rot": 0, "w": 10.5, "h": 3.0, "z": 3.0, "color": "#3d7ea6"}, {"ref": "R18", "value": "39R_2W", "mpn": "PR02000203909JA100", "rating": "39 Ohm, 2W pulse-proof", "zone": "HV", "desc": "RC Snubber Resistor (optional/footprint fitted for inductive fans)", "x": 20.0, "y": 58.0, "rot": 0, "w": 13.0, "h": 4.2, "z": 4.2, "color": "#b55239"}, {"ref": "C11", "value": "100nF_275VAC_X2", "mpn": "R46KI310000M1M", "rating": "100 nF, 275V AC, Class X2 safety capacitor", "zone": "HV", "desc": "RC Snubber / EMI Suppression Capacitor (X2 safety rated)", "x": 20.0, "y": 64.5, "rot": 0, "w": 18.0, "h": 7.0, "z": 12.0, "color": "#d4a017"}, {"ref": "U3", "value": "H11AA1", "mpn": "H11AA1", "rating": "Bidirectional AC optocoupler, 5300VRMS iso, CTR >= 20%", "zone": "ISO", "desc": "Isolated AC Zero-Cross Detector (100Hz pulse @ 50Hz mains)", "x": 50.0, "y": 65.5, "rot": 180, "w": 9.8, "h": 7.6, "z": 4.2, "color": "#1f1f1f"}, {"ref": "R13", "value": "33K_1W", "mpn": "MFR1WSFTF52-33K", "rating": "33 kOhm, 1W, 500V working", "zone": "HV", "desc": "Zero-Cross Input Series Resistor (Live path, ~3.5mA RMS)", "x": 36.5, "y": 63.0, "rot": 0, "w": 12.0, "h": 3.5, "z": 3.5, "color": "#2b6cb0"}, {"ref": "R14", "value": "33K_1W", "mpn": "MFR1WSFTF52-33K", "rating": "33 kOhm, 1W, 500V working", "zone": "HV", "desc": "Zero-Cross Input Series Resistor (Neutral path, ~3.5mA RMS)", "x": 36.5, "y": 68.0, "rot": 0, "w": 12.0, "h": 3.5, "z": 3.5, "color": "#2b6cb0"}, {"ref": "F2", "value": "PTC_1.1A_16V", "mpn": "MF-MSMF110/16-2", "rating": "1.1A hold, 2.2A trip, 16V DC resettable polyfuse", "zone": "SELV", "desc": "SELV 5V Overcurrent Protection Polyfuse", "x": 66.5, "y": 11.0, "rot": 0, "w": 4.5, "h": 3.2, "z": 1.1, "color": "#2e7d32"}, {"ref": "D1", "value": "SS34", "mpn": "SS34", "rating": "40V, 3A Schottky barrier diode", "zone": "SELV", "desc": "5V Reverse-Polarity / Back-Feed Blocking Diode", "x": 66.5, "y": 16.0, "rot": 0, "w": 4.6, "h": 2.6, "z": 2.2, "color": "#1a1a1a"}, {"ref": "C1", "value": "470uF_16V", "mpn": "EEU-FC1C471", "rating": "470 uF, 16V, low-ESR electrolytic", "zone": "SELV", "desc": "5V Bulk Filter Capacitor", "x": 67.5, "y": 23.0, "rot": 0, "w": 8.0, "h": 8.0, "z": 11.5, "color": "#1b3b6f"}, {"ref": "U1", "value": "TLV1117-33IDCY", "mpn": "TLV1117-33IDCY", "rating": "3.3V fixed, 800mA max LDO, 1.2V dropout", "zone": "SELV", "desc": "3.3V Linear Regulator for ESP32-C3 & Logic", "x": 76.5, "y": 14.5, "rot": 90, "w": 6.5, "h": 3.5, "z": 1.8, "color": "#1a1a1a"}, {"ref": "C2", "value": "22uF_16V", "mpn": "GRM21BR61C226ME44L", "rating": "22 uF, 16V, X5R ceramic", "zone": "SELV", "desc": "3.3V LDO Output Bulk Ceramic Cap", "x": 74.0, "y": 21.5, "rot": 0, "w": 2.0, "h": 1.25, "z": 1.25, "color": "#b07d4b"}, {"ref": "C3", "value": "100nF_50V", "mpn": "CL10B104KB8NNNC", "rating": "100 nF, 50V, X7R", "zone": "SELV", "desc": "3.3V High-Frequency Decoupling (near U1/ESP32)", "x": 78.5, "y": 21.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.8, "color": "#c99b63"}, {"ref": "U4", "value": "ESP32-C3-WROOM-02-N4", "mpn": "ESP32-C3-WROOM-02-N4", "rating": "3.0-3.6V, 500mA peak TX, 4MB Flash, Wi-Fi 4 + BLE 5.0, Matter ready", "zone": "SELV", "desc": "ESP32-C3 Wi-Fi/BLE Controller Module (Onboard PCB Antenna)", "x": 91.0, "y": 35.0, "rot": 0, "w": 18.0, "h": 20.0, "z": 3.2, "color": "#c4c9cf"}, {"ref": "Q1", "value": "2N7002", "mpn": "2N7002", "rating": "60V, 300mA N-channel MOSFET, Vgs(th) 1.0-2.5V", "zone": "SELV", "desc": "Low-Side Relay 1 Coil Driver MOSFET", "x": 62.5, "y": 38.5, "rot": 0, "w": 2.9, "h": 1.3, "z": 1.1, "color": "#1a1a1a"}, {"ref": "D4", "value": "1N4148WS", "mpn": "1N4148WS", "rating": "75V, 150mA fast switching diode", "zone": "SELV", "desc": "Relay 1 Coil Flyback Protection Diode (across coil)", "x": 62.5, "y": 33.5, "rot": 0, "w": 2.5, "h": 1.3, "z": 1.1, "color": "#1a1a1a"}, {"ref": "R10", "value": "100R", "mpn": "RC0603FR-07100RL", "rating": "100 Ohm, 0.1W, 1%", "zone": "SELV", "desc": "Relay 1 MOSFET Gate Series Resistor", "x": 67.5, "y": 38.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "R11", "value": "10K", "mpn": "RC0603FR-0710KL", "rating": "10 kOhm, 0.1W, 1%", "zone": "SELV", "desc": "Relay 1 Default-OFF Gate Pull-Down Resistor", "x": 67.5, "y": 42.0, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "R12", "value": "330R", "mpn": "RC0603FR-07330RL", "rating": "330 Ohm, 0.1W, 1%", "zone": "SELV", "desc": "MOC3053M LED Current-Limit Resistor (~6.4mA @ 3.3V)", "x": 62.5, "y": 51.0, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "R15", "value": "10K", "mpn": "RC0603FR-0710KL", "rating": "10 kOhm, 0.1W, 1%", "zone": "SELV", "desc": "Fan Triac Default-OFF Pull-Down Resistor", "x": 62.5, "y": 54.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "R19", "value": "10K", "mpn": "RC0603FR-0710KL", "rating": "10 kOhm, 0.1W, 1%", "zone": "SELV", "desc": "Zero-Cross H11AA1 Collector Pull-Up to 3.3V", "x": 62.5, "y": 64.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "SW1", "value": "RESET", "mpn": "PTS645SM43SMTR92LFS", "rating": "12V DC, 50mA tactile switch", "zone": "SELV", "desc": "ESP32-C3 EN / Reset Button", "x": 77.5, "y": 49.5, "rot": 0, "w": 6.0, "h": 6.0, "z": 4.3, "color": "#444a52"}, {"ref": "SW2", "value": "BOOT", "mpn": "PTS645SM43SMTR92LFS", "rating": "12V DC, 50mA tactile switch", "zone": "SELV", "desc": "ESP32-C3 BOOT Button (GPIO9 -> GND)", "x": 86.5, "y": 49.5, "rot": 0, "w": 6.0, "h": 6.0, "z": 4.3, "color": "#444a52"}, {"ref": "R1", "value": "10K", "mpn": "RC0603FR-0710KL", "rating": "10 kOhm, 0.1W", "zone": "SELV", "desc": "EN Pin Pull-Up Resistor to 3.3V", "x": 74.5, "y": 41.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "C4", "value": "1uF_16V", "mpn": "CL10B105KB8NNNC", "rating": "1 uF, 16V, X7R", "zone": "SELV", "desc": "EN Pin Power-On Reset Delay Capacitor", "x": 74.5, "y": 44.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.8, "color": "#c99b63"}, {"ref": "LED1", "value": "BLUE_STATUS", "mpn": "LTST-C190TBKT", "rating": "2.9V Vf, 20mA max", "zone": "SELV", "desc": "Status / Matter Commissioning LED (GPIO8, active-LOW)", "x": 74.0, "y": 33.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.8, "color": "#2563eb"}, {"ref": "R2", "value": "1K", "mpn": "RC0603FR-071KL", "rating": "1 kOhm, 0.1W", "zone": "SELV", "desc": "Status LED Current-Limit Resistor", "x": 78.0, "y": 33.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "LED2", "value": "GREEN_PWR", "mpn": "LTST-C190KGKT", "rating": "2.0V Vf, 20mA max", "zone": "SELV", "desc": "3.3V Power Good Indicator LED", "x": 74.0, "y": 36.8, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.8, "color": "#16a34a"}, {"ref": "R3", "value": "1K", "mpn": "RC0603FR-071KL", "rating": "1 kOhm, 0.1W", "zone": "SELV", "desc": "Power LED Current-Limit Resistor", "x": 78.0, "y": 36.8, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "J3", "value": "USB_C_PROG", "mpn": "TYPE-C-31-M-12", "rating": "5V, 3A max, USB 2.0 native D-/D+ (ESP32-C3 Serial/JTAG)", "zone": "SELV", "desc": "USB-C Programming / Debug Port (Native USB Serial/JTAG)", "x": 96.5, "y": 54.5, "rot": 90, "w": 8.94, "h": 7.3, "z": 3.2, "color": "#a8b0b8"}, {"ref": "D2", "value": "USBLC6-2SC6", "mpn": "USBLC6-2SC6", "rating": "ESD +/-15kV air, 5V Vbus clamp", "zone": "SELV", "desc": "USB D+/D- & VBUS ESD Protection Array", "x": 94.0, "y": 62.5, "rot": 0, "w": 2.9, "h": 1.6, "z": 1.1, "color": "#1a1a1a"}, {"ref": "D3", "value": "SS14", "mpn": "SS14", "rating": "40V, 1A Schottky diode", "zone": "SELV", "desc": "USB 5V OR-ing Diode (prevents back-feed into PC USB)", "x": 96.5, "y": 46.5, "rot": 0, "w": 4.6, "h": 2.6, "z": 2.2, "color": "#1a1a1a"}, {"ref": "R20", "value": "22R", "mpn": "RC0603FR-0722RL", "rating": "22 Ohm, 0.1W", "zone": "SELV", "desc": "USB D- Series Impedance Resistor", "x": 92.5, "y": 49.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "R21", "value": "22R", "mpn": "RC0603FR-0722RL", "rating": "22 Ohm, 0.1W", "zone": "SELV", "desc": "USB D+ Series Impedance Resistor", "x": 92.5, "y": 52.0, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "R22", "value": "5.1K", "mpn": "RC0603FR-075K1L", "rating": "5.1 kOhm, 0.1W, 1%", "zone": "SELV", "desc": "USB-C CC1 Pull-Down (advertises 5V sink)", "x": 99.5, "y": 60.5, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "R23", "value": "5.1K", "mpn": "RC0603FR-075K1L", "rating": "5.1 kOhm, 0.1W, 1%", "zone": "SELV", "desc": "USB-C CC2 Pull-Down (advertises 5V sink)", "x": 99.5, "y": 63.0, "rot": 0, "w": 1.6, "h": 0.8, "z": 0.45, "color": "#1c1c1c"}, {"ref": "J4", "value": "UART_DBG_4P", "mpn": "B4B-XH-A(LF)(SN)", "rating": "3.3V logic, 2.54mm pitch", "zone": "SELV", "desc": "UART Debug / Factory Flash Header (3V3, TX, RX, GND)", "x": 63.0, "y": 70.0, "rot": 0, "w": 10.5, "h": 2.6, "z": 8.5, "color": "#1e293b"}, {"ref": "J5", "value": "EXP_HDR_2x6", "mpn": "PH-2x6-2.54mm", "rating": "2.54mm pitch, 3A/pin max", "zone": "SELV", "desc": "Modular Expansion Header (5V, 3V3, GND, I2C/RLY2-3, UART, EN, BOOT)", "x": 79.0, "y": 68.5, "rot": 0, "w": 15.6, "h": 5.2, "z": 8.5, "color": "#1e293b"}, {"ref": "J6", "value": "EXT_FAN_CTRL_3P", "mpn": "B3B-XH-A(LF)(SN)", "rating": "5V, 3A max, 2.50mm pitch", "zone": "SELV", "desc": "External Fan Controller Interface (5V, PWM/I2C, GND) for BLDC/Smart Fans", "x": 93.0, "y": 70.0, "rot": 0, "w": 9.9, "h": 5.75, "z": 7.0, "color": "#f1f5f9"}, {"ref": "JA1", "value": "PWR_AC_LINK_2P", "mpn": "WJ500V-5.08-2P", "rating": "300V AC, 16A, 5.08mm pitch", "zone": "HV", "desc": "MOD_PWR HV AC Link Out (wire to JA2 after splitting)", "x": 11.0, "y": 27.5, "rot": 0, "w": 10.6, "h": 6.0, "z": 8.0, "color": "#b45309"}, {"ref": "JA2", "value": "RLY_AC_LINK_2P", "mpn": "WJ500V-5.08-2P", "rating": "300V AC, 16A, 5.08mm pitch", "zone": "HV", "desc": "MOD_RLY HV AC Link In (wire from JA1 after splitting)", "x": 11.0, "y": 36.5, "rot": 0, "w": 10.6, "h": 6.0, "z": 8.0, "color": "#b45309"}, {"ref": "JB1", "value": "PWR_5V_LINK_2P", "mpn": "B2B-XH-A(LF)(SN)", "rating": "5V DC, 3A max, 2.50mm pitch (SELV)", "zone": "SELV", "desc": "MOD_PWR SELV 5V Out (mates/wires to JC1 on MOD_CTRL)", "x": 45.0, "y": 24.5, "rot": 90, "w": 7.4, "h": 4.2, "z": 7.0, "color": "#0284c7"}, {"ref": "JC1", "value": "CTRL_5V_LINK_2P", "mpn": "B2B-XH-A(LF)(SN)", "rating": "5V DC, 3A max, 2.50mm pitch (SELV)", "zone": "SELV", "desc": "MOD_CTRL SELV 5V In (from JB1 on MOD_PWR)", "x": 54.0, "y": 24.5, "rot": 90, "w": 7.4, "h": 4.2, "z": 7.0, "color": "#0284c7"}, {"ref": "JB2", "value": "RLY_CTRL_LINK_5P", "mpn": "B5B-XH-A(LF)(SN)", "rating": "5V / 3.3V SELV, 3A max, 2.50mm pitch", "zone": "SELV", "desc": "MOD_RLY SELV Control Link (5V, GND, RLY1_COIL_N, FAN_OPTO_A, ZC_IN)", "x": 45.0, "y": 54.0, "rot": 90, "w": 14.9, "h": 4.2, "z": 7.0, "color": "#0284c7"}, {"ref": "JC2", "value": "CTRL_RLY_LINK_5P", "mpn": "B5B-XH-A(LF)(SN)", "rating": "5V / 3.3V SELV, 3A max, 2.50mm pitch", "zone": "SELV", "desc": "MOD_CTRL SELV Control Link (mates/wires to JB2 on MOD_RLY)", "x": 54.0, "y": 54.0, "rot": 90, "w": 14.9, "h": 4.2, "z": 7.0, "color": "#0284c7"}], "traces": [{"layer": "F.Cu", "w": 2.5, "pts": [[9.0, 11.46], [13.0, 11.0], [16.46, 11.0]]}, {"layer": "F.Cu", "w": 2.5, "pts": [[21.54, 11.0], [29.5, 12.0]]}, {"layer": "F.Cu", "w": 1.5, "pts": [[15.25, 19.5], [15.25, 11.0], [21.54, 11.0]]}, {"layer": "F.Cu", "w": 2.0, "pts": [[23.46, 50.0], [23.46, 58.0], [13.65, 58.0]]}, {"layer": "F.Cu", "w": 1.0, "pts": [[23.46, 58.0], [30.15, 63.0]]}, {"layer": "B.Cu", "w": 2.0, "pts": [[21.54, 11.0], [23.5, 14.0], [23.5, 50.0]]}, {"layer": "B.Cu", "w": 2.5, "pts": [[9.0, 16.54], [16.0, 19.5], [22.75, 19.5], [29.5, 24.0]]}, {"layer": "B.Cu", "w": 2.0, "pts": [[9.0, 53.62], [16.0, 53.62], [16.0, 68.0], [30.15, 68.0]]}, {"layer": "B.Cu", "w": 2.0, "pts": [[16.0, 53.62], [16.0, 19.5]]}, {"layer": "F.Cu", "w": 3.0, "pts": [[9.0, 38.38], [22.0, 38.38], [22.0, 32.5], [37.0, 32.5]]}, {"layer": "F.Cu", "w": 3.0, "pts": [[9.0, 43.46], [22.0, 43.46], [22.0, 37.5], [37.0, 37.5]]}, {"layer": "F.Cu", "w": 2.5, "pts": [[9.0, 48.54], [26.0, 48.54], [26.0, 50.0]]}, {"layer": "F.Cu", "w": 1.2, "pts": [[26.0, 50.0], [30.92, 51.0]]}, {"layer": "F.Cu", "w": 1.2, "pts": [[27.5, 64.5], [26.0, 64.5], [26.0, 50.0]]}, {"layer": "F.Cu", "w": 1.2, "pts": [[26.35, 58.0], [12.5, 58.0], [12.5, 64.5]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[41.08, 51.0], [46.19, 50.46]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[46.19, 55.54], [41.08, 55.5]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[30.92, 55.5], [28.54, 52.0], [28.54, 50.0]]}, {"layer": "F.Cu", "w": 0.6, "pts": [[42.85, 63.0], [46.19, 62.96]]}, {"layer": "F.Cu", "w": 0.6, "pts": [[42.85, 68.0], [46.19, 65.5]]}, {"layer": "F.Cu", "w": 1.2, "pts": [[60.5, 11.0], [64.55, 11.0]]}, {"layer": "F.Cu", "w": 1.2, "pts": [[68.45, 11.0], [68.45, 13.5], [64.5, 13.5], [64.5, 16.0]]}, {"layer": "F.Cu", "w": 1.2, "pts": [[68.5, 16.0], [70.5, 16.0], [70.5, 19.0], [65.75, 23.0]]}, {"layer": "F.Cu", "w": 1.0, "pts": [[70.5, 16.0], [73.6, 16.8]]}, {"layer": "F.Cu", "w": 1.0, "pts": [[65.75, 23.0], [65.75, 32.5], [53.0, 32.5]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[63.6, 33.5], [65.75, 32.5]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[98.5, 46.5], [98.5, 42.0], [88.0, 42.0]]}, {"layer": "B.Cu", "w": 1.0, "pts": [[70.5, 19.0], [72.65, 67.23], [90.5, 70.0]]}, {"layer": "F.Cu", "w": 1.0, "pts": [[79.4, 14.5], [82.0, 14.5], [82.0, 19.0]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[73.6, 14.5], [73.05, 21.5], [77.72, 21.5]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[82.0, 19.0], [85.0, 26.0], [85.0, 43.6]]}, {"layer": "F.Cu", "w": 0.5, "pts": [[79.0, 33.5], [79.0, 36.8], [82.0, 36.8], [82.0, 19.0]]}, {"layer": "B.Cu", "w": 0.8, "pts": [[82.0, 19.0], [72.65, 69.77], [59.19, 70.0]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[88.0, 43.6], [80.0, 43.6], [66.72, 38.5]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[66.72, 38.5], [66.72, 42.0]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[68.28, 38.5], [61.55, 39.5]]}, {"layer": "F.Cu", "w": 0.6, "pts": [[53.0, 42.5], [62.5, 37.5], [61.4, 33.5]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[89.5, 43.6], [89.5, 56.0], [61.72, 54.5], [61.72, 51.0]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[63.28, 51.0], [53.81, 50.46]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[53.81, 65.5], [61.72, 64.5], [67.5, 62.0]]}, {"layer": "B.Cu", "w": 0.35, "pts": [[67.5, 62.0], [91.0, 43.6]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[86.5, 43.6], [75.28, 41.5], [73.72, 44.5], [74.25, 47.25]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[95.5, 43.6], [89.75, 47.25], [86.5, 43.0]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[94.0, 43.6], [74.78, 33.5]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[73.22, 33.5], [77.22, 33.5]]}, {"layer": "F.Cu", "w": 0.35, "pts": [[73.22, 36.8], [77.22, 36.8]]}, {"layer": "F.Cu", "w": 0.3, "pts": [[89.5, 26.4], [92.5, 49.5]]}, {"layer": "F.Cu", "w": 0.3, "pts": [[91.0, 26.4], [92.5, 52.0]]}, {"layer": "F.Cu", "w": 0.3, "pts": [[93.28, 49.5], [94.0, 56.3], [93.05, 61.3]]}, {"layer": "F.Cu", "w": 0.3, "pts": [[93.28, 52.0], [94.0, 55.1], [94.95, 61.3]]}, {"layer": "F.Cu", "w": 0.8, "pts": [[94.0, 52.7], [94.5, 46.5]]}, {"layer": "F.Cu", "w": 0.3, "pts": [[94.0, 53.9], [98.72, 60.5]]}, {"layer": "F.Cu", "w": 0.3, "pts": [[94.0, 57.5], [98.72, 63.0]]}, {"layer": "B.Cu", "w": 0.35, "pts": [[88.0, 26.4], [80.27, 67.23], [61.73, 70.0]]}, {"layer": "B.Cu", "w": 0.35, "pts": [[86.5, 26.4], [80.27, 69.77], [64.27, 70.0]]}, {"layer": "B.Cu", "w": 0.35, "pts": [[92.5, 43.6], [77.73, 67.23], [93.0, 70.0]]}, {"layer": "B.Cu", "w": 0.35, "pts": [[85.0, 26.4], [77.73, 69.77]]}]};
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let yaw = -0.65, pitch = 0.72, zoom = 1.0;
+let drag = false, lx = 0, ly = 0;
+
+function resize() {
+  canvas.width = window.innerWidth * devicePixelRatio;
+  canvas.height = window.innerHeight * devicePixelRatio;
+  draw();
+}
+window.addEventListener('resize', resize);
+
+function setView(y, p, z) { yaw = y; pitch = p; zoom = z; draw(); }
+
+canvas.addEventListener('mousedown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('mouseup', () => drag = false);
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  yaw += (e.clientX - lx) * 0.008;
+  pitch = Math.max(0.02, Math.min(3.12, pitch + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+  draw();
+});
+canvas.addEventListener('wheel', e => {
+  zoom = Math.max(0.45, Math.min(2.6, zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+  draw();
+}, { passive: true });
+
+function shade(hex, f) {
+  if (!hex || hex[0] !== '#') return '#475569';
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.max(0, Math.round(((n>>16)&255)*f)));
+  const g = Math.min(255, Math.max(0, Math.round(((n>>8)&255)*f)));
+  const b = Math.min(255, Math.max(0, Math.round((n&255)*f)));
+  return `rgb(${r},${g},${b})`;
+}
+
+function proj(x, y, z) {
+  const bw = DATA.board.w, bh = DATA.board.h;
+  let px = x - bw/2, py = y - bh/2, pz = z;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const rx = px*cy - py*sy;
+  const ry = px*sy + py*cy;
+  const y2 = ry*cp - pz*sp;
+  const z2 = ry*sp + pz*cp;
+  const dist = 210;
+  const scale = (Math.min(canvas.width, canvas.height) * 0.0072 * zoom) * (dist / (dist + z2));
+  return {
+    sx: canvas.width/2 + rx * scale,
+    sy: canvas.height/2 + y2 * scale,
+    depth: z2
+  };
+}
+
+function boxFaces(x, y, z0, w, h, dz, col, stroke='rgba(255,255,255,0.18)', rot=0) {
+  const hw = w/2, hh = h/2;
+  const cr = Math.cos(rot*Math.PI/180), sr = Math.sin(rot*Math.PI/180);
+  const corners = [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([dx,dy]) => [x + dx*cr - dy*sr, y + dx*sr + dy*cr]);
+  const b = corners.map(([cx,cy]) => proj(cx, cy, z0));
+  const t = corners.map(([cx,cy]) => proj(cx, cy, z0 + dz));
+  const faces = [
+    { pts: [t[0],t[1],t[2],t[3]], c: shade(col, 1.15) },
+    { pts: [b[0],b[1],b[2],b[3]], c: shade(col, 0.55) },
+    { pts: [b[0],b[1],t[1],t[0]], c: shade(col, 0.85) },
+    { pts: [b[1],b[2],t[2],t[1]], c: shade(col, 0.72) },
+    { pts: [b[2],b[3],t[3],t[2]], c: shade(col, 0.65) },
+    { pts: [b[3],b[0],t[0],t[3]], c: shade(col, 0.92) },
+  ];
+  return faces.map(f => ({
+    pts: f.pts, c: f.c, stroke,
+    depth: f.pts.reduce((s,p)=>s+p.depth,0)/4
+  }));
+}
+
+function drawPoly(pts, fill, stroke) {
+  ctx.beginPath();
+  ctx.moveTo(pts[0].sx, pts[0].sy);
+  for (let i=1; i<pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const bw = DATA.board.w, bh = DATA.board.h, bt = DATA.board.t;
+  let allFaces = [];
+
+  // PCB slab
+  allFaces.push(...boxFaces(bw/2, bh/2, -bt, bw, bh, bt, '#0f5c36', '#22c55e'));
+
+  // Components
+  for (const c of DATA.components) {
+    allFaces.push(...boxFaces(c.x, c.y, 0, c.w, c.h, c.z, c.color, 'rgba(248,250,252,0.28)', c.rot));
+  }
+
+  // Sort back-to-front
+  allFaces.sort((a, b) => b.depth - a.depth);
+  for (const f of allFaces) drawPoly(f.pts, f.c, f.stroke);
+
+  // Overlay isolation barrier & antenna keepout on top surface
+  const ko = DATA.keepout;
+  const kp = [proj(ko[0],ko[1],0.05), proj(ko[2],ko[1],0.05), proj(ko[2],ko[3],0.05), proj(ko[0],ko[3],0.05)];
+  drawPoly(kp, 'rgba(14,165,233,0.22)', '#38bdf8');
+
+  for (const s of DATA.slots) {
+    const sp = [proj(s[1],s[2],0.08), proj(s[1]+s[3],s[2],0.08), proj(s[1]+s[3],s[2]+s[4],0.08), proj(s[1],s[2]+s[4],0.08)];
+    drawPoly(sp, '#0b1120', '#facc15');
+  }
+
+  // Mounting holes
+  for (const h of DATA.holes) {
+    const p = proj(h[1], h[2], 0.08);
+    ctx.beginPath(); ctx.arc(p.sx, p.sy, 5 * zoom * devicePixelRatio, 0, Math.PI*2);
+    ctx.fillStyle = '#0b1120'; ctx.fill();
+    ctx.strokeStyle = '#eab308'; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  // Component labels
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = `bold ${Math.max(9, Math.round(10*zoom)) * devicePixelRatio}px Segoe UI`;
+  ctx.textAlign = 'center';
+  for (const c of DATA.components) {
+    if (c.w >= 4.0 || c.z >= 3.0) {
+      const p = proj(c.x, c.y, c.z + 0.4);
+      ctx.fillText(c.ref, p.sx, p.sy);
+    }
+  }
+}
+
+resize();
+</script>
+</body>
+</html>

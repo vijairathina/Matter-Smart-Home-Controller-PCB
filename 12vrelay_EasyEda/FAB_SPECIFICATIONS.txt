@@ -1,0 +1,45 @@
+================================================================================
+PCB FABRICATION SPECIFICATION — ESP32C3_DIY_5_12V_1Relay (EasyEDA v6.5.61 Export)
+================================================================================
+Gerber Archive   : Gerber_ESP32C3_DIY_5_12V_1Relay_PCB_ESP32C3_DIY_5_12V_1Relay_2026-12-21.zip
+EDA Source       : EasyEDA Standard v6.5.61 (DRC Errors = 0, 100% Routed)
+Board Dimensions : 52.00 mm x 32.00 mm (+/- 0.20 mm)
+                   (Outline X: 7.000..59.000 mm, Y: 23.000..55.000 mm)
+Board Type       : Single PCB (1 design, 100% Through-Hole / No SMD)
+Layer Count      : 2 Layers (Top: GTL, Bottom: GBL)
+Base Material    : FR-4, TG135 (standard)
+Board Thickness  : 1.60 mm (+/- 10%)
+Copper Weight    : 1 oz (35 um) outer layers
+Surface Finish   : HASL (Sn-Pb or Lead-Free)
+Solder Mask      : Green (Top: GTS, Bottom: GBS)
+Silkscreen       : White (Top: GTO)
+Electrical Test  : 100% Flying Probe / E-Test (IPC-A-600 Class 2)
+Quantity         : 5 pcs
+
+INCLUDED GERBER & DRILL FILES:
+  Gerber_TopLayer.GTL          - Top Copper
+  Gerber_BottomLayer.GBL       - Bottom Copper
+  Gerber_TopSolderMaskLayer.GTS- Top Solder Mask
+  Gerber_BottomSolderMaskLayer.GBS - Bottom Solder Mask
+  Gerber_TopSilkscreenLayer.GTO- Top Silkscreen
+  Gerber_BoardOutlineLayer.GKO - Board Outline (52.00 x 32.00 mm)
+  Gerber_DocumentLayer.GDL     - Fabrication / Document Layer
+  Drill_PTH_Through.DRL        - CNC Excellon Drill (Plated Through-Holes, Metric 3:3 LZ)
+  Drill_PTH_Through_Via.DRL    - Via Drill (0 vias)
+
+EXACT CNC DRILL CHART (from Drill_PTH_Through.DRL — 47 PTH holes total, 0 vias):
+  Tool | Diameter | Qty | Type | Component(s)
+  -----+----------+-----+------+----------------------------------------
+  T01  | 0.841 mm |  16 | PTH  | U3 (ESP32-C3 SUPERMINI_TH)
+  T02  | 0.850 mm |   3 | PTH  | Q1 (BC547BBU TO-92)
+  T03  | 1.000 mm |  14 | PTH  | D1, D2, R1, R2, J3 (1x6 header)
+  T04  | 1.101 mm |   4 | PTH  | U1 (Mini-360 1x4 header)
+  T05  | 1.400 mm |   5 | PTH  | J1 (KF301-2P), J2 (KF301-3P)
+  T06  | 1.600 mm |   5 | PTH  | K1 (SRD-03VDC-SL-C 3V Relay)
+  -----+----------+-----+------+----------------------------------------
+  TOTAL: 47 PTH holes | Min drill = 0.841 mm | Vias = 0
+
+NOTE: No bare mounting holes or milled slot are included in this rev.
+For 230V AC mains relay switching, ensure proper insulated enclosure
+and external creepage/clearance verification.
+================================================================================

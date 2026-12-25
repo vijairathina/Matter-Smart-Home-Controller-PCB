@@ -1,0 +1,36 @@
+=============================================================================
+PCB FABRICATION SPECIFICATION — ESP32-C3 DIY THT 5-12V 1-RELAY (Rev 2.2)
+=============================================================================
+Board Name       : ESP32C3_DIY_5_12V_1Relay
+Board Dimensions : 52.0 mm x 32.0 mm (+/- 0.20 mm)
+Board Outline    : Single PCB, 2.0 mm corner radius (optional)
+Layer Count      : 2 Layers (Top F.Cu, Bottom B.Cu)
+Base Material    : FR-4, TG135 (standard)
+Board Thickness  : 1.60 mm (+/- 10%)
+Copper Weight    : 1 oz (35 um) outer layers (Top & Bottom)
+Surface Finish   : HASL (Lead-Free or Sn-Pb)
+Solder Mask      : Green (Both Sides)
+Silkscreen       : White (Top Side; Bottom optional)
+Min Track/Space  : >= 0.35 mm / 0.25 mm (6/6 mil capable)
+Min Drill Size   : 0.80 mm (all holes PTH except mounting holes & slot)
+Isolation Slot   : 1.60 mm x 13.00 mm milled NPTH cutout under K1 relay
+                   Center: (22.6 mm, 21.0 mm) | X: 21.8..23.4, Y: 14.5..27.5
+Mounting Holes   : 2x M2 NPTH, 2.20 mm drill, 4.20 mm keepout
+                   MH1: (2.6 mm, 2.6 mm)
+                   MH2: (49.4 mm, 29.4 mm) [from bottom-left origin: (49.4, 2.6)]
+Electrical Test  : 100% Flying Probe / E-Test (IPC-A-600 Class 2)
+Quantity         : 5 pcs
+
+DRILL CHART (CNC Excellon, Metric):
+  Tool | Diameter | Type | Purpose
+  T1   | 0.80 mm  | PTH  | Q1 (BC547B TO-92)
+  T2   | 0.90 mm  | PTH  | R1, R2 (1/4W Axial)
+  T3   | 1.00 mm  | PTH  | D1, D2 (DO-41), U1 (Mini-360), U3 (ESP32-C3), J3
+  T4   | 1.10 mm  | PTH  | K1 Coil pins
+  T5   | 1.30 mm  | PTH  | J1 (2P 5.08mm), J2 (3P 5.08mm), K1 AC contact pins
+  T6   | 2.20 mm  | NPTH | MH1, MH2 mounting holes
+  SLOT | 1.6x13mm | NPTH | Milled isolation slot under K1 relay
+
+NOTE: Final production Gerber ZIP + CNC Excellon drill file exported directly
+from EasyEDA Standard (project: ESP32C3_DIY_5_12V_1Relay) after DRC = 0 errors.
+=============================================================================

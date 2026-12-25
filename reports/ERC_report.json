@@ -1,0 +1,66 @@
+{
+  "report": "ERC",
+  "board": "ESP32-C3 Modular Matter Smart Home Controller (Rev 1.0)",
+  "generated": "2026-12-21T15:37:13.541325",
+  "summary": {
+    "PASS": 8,
+    "WARN": 1,
+    "FAIL": 0
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "code": "ERC_NET_CONN",
+      "message": "All 39 electrical nets have >= 2 connected pins.",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "code": "ERC_STRAP_IO8",
+      "message": "GPIO8 strapping pin safe (active-LOW status LED pulled HIGH to 3.3V via R2).",
+      "detail": "Pin 7 net = STATUS_LED"
+    },
+    {
+      "status": "PASS",
+      "code": "ERC_STRAP_IO9",
+      "message": "GPIO9 strapping pin safe (internal pull-up, SW2 BOOT button only to GND).",
+      "detail": "Pin 8 net = BOOT_IO9"
+    },
+    {
+      "status": "PASS",
+      "code": "ERC_ACTUATOR_PINS",
+      "message": "Relay1 (IO4) and Fan Triac (IO5) use non-strapping GPIOs with 10k pull-downs (R11, R15) for default-OFF boot state.",
+      "detail": "IO4=RLY1_CTRL, IO5=FAN_CTRL"
+    },
+    {
+      "status": "PASS",
+      "code": "ERC_PWR_5V",
+      "message": "HLK-5M05 (5V / 1000 mA) provides ~40% peak headroom and ~75% continuous headroom.",
+      "detail": "Est avg: 250 mA (1.25 W); Est peak w/ TX+relay: 595 mA (2.98 W); Expansion budget: ~400 mA."
+    },
+    {
+      "status": "PASS",
+      "code": "ERC_PWR_3V3",
+      "message": "TLV1117-33IDCY (3.3V / 800 mA) safely supplies ESP32-C3 (500 mA peak TX) + logic (~20 mA).",
+      "detail": "Thermal dissipation avg ~0.41 W @ 240 mA; ensure generous copper pour on tab pin 4."
+    },
+    {
+      "status": "PASS",
+      "code": "ERC_ISOLATED_PSU",
+      "message": "Isolated AC-DC module HLK-5M05 (3000 VAC) used \u2014 NO non-isolated capacitive/buck dropper.",
+      "detail": "All control paths cross barrier via optocouplers (MOC3053M 4170VAC, H11AA1 5300VRMS) or relay coil (G5LE-1)."
+    },
+    {
+      "status": "PASS",
+      "code": "ERC_TRIAC_VDRM",
+      "message": "MOC3053M (600V VDRM) and BTA16-600BWRG (600V VDRM) provide >220V margin above 240VAC+10% peak (373V).",
+      "detail": "Superior to 400V MOC3021/MOC3023 for 220-240VAC mains."
+    },
+    {
+      "status": "WARN",
+      "code": "ERC_FAN_COMPAT",
+      "message": "Triac phase-angle control is ONLY compatible with PSC/shaded-pole/universal AC fan motors \u2014 NOT BLDC/inverter/smart fans.",
+      "detail": "External controller header J6 provided for BLDC/PWM fans."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "filename": "esp32c3_matter_mini_rev2_0.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.25
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" style="background:#0b1220;font-family:Consolas,Segoe UI,monospace">
+  <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6"/></pattern></defs>
+  <rect width="1280" height="780" fill="url(#g)"/>
+  <text x="24" y="34" fill="#f8fafc" font-size="20" font-weight="bold">AC_Fan_2Light_Triac_Modular — Exact EasyEDA Schematic (27 THT Parts · 0 DRC Errors)</text>
+  <text x="24" y="54" fill="#94a3b8" font-size="11.5">220–240V AC 50Hz | Relay-Free: 1× AC Ceiling Fan (Phase-Angle) + 2× AC Lights &gt;50W (Zero-Cross SSR) | 90 × 62 mm 2-Layer</text>
+
+  <!-- Zone backgrounds -->
+  <rect x="20" y="72" width="600" height="656" rx="8" fill="#450a0a" fill-opacity="0.22" stroke="#ef4444" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="36" y="96" fill="#fca5a5" font-size="13" font-weight="bold">HIGH-VOLTAGE MAINS ZONE (220–240V AC, 50Hz)</text>
+
+  <rect x="632" y="72" width="190" height="656" rx="8" fill="#422006" fill-opacity="0.30" stroke="#f59e0b" stroke-width="2"/>
+  <text x="727" y="96" fill="#fcd34d" font-size="12.5" font-weight="bold" text-anchor="middle">ISOLATION BARRIER</text>
+
+  <rect x="834" y="72" width="426" height="656" rx="8" fill="#082f49" fill-opacity="0.22" stroke="#38bdf8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="850" y="96" fill="#7dd3fc" font-size="13" font-weight="bold">SELV LOW-VOLTAGE ZONE (5V DC ISOLATED)</text>
+
+  <!-- Mains Input & PSU -->
+  <rect x="38" y="122" width="128" height="86" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="102" y="142" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">J1: AC IN</text>
+  <text x="102" y="156" fill="#94a3b8" font-size="9" text-anchor="middle">WJ500V-5.08-2P</text>
+  <text x="158" y="176" fill="#fca5a5" font-size="10" text-anchor="end">1: AC_L_IN</text>
+  <text x="158" y="196" fill="#93c5fd" font-size="10" text-anchor="end">2: AC_N</text>
+
+  <rect x="200" y="122" width="120" height="44" rx="5" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+  <text x="260" y="142" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">F1: T2A 250V</text>
+  <text x="260" y="156" fill="#94a3b8" font-size="8.5" text-anchor="middle">39212000000</text>
+  <line x1="166" y1="172" x2="200" y2="144" stroke="#ef4444" stroke-width="2"/>
+
+  <rect x="200" y="178" width="120" height="44" rx="5" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+  <text x="260" y="198" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">RV1: 10D431K</text>
+  <text x="260" y="212" fill="#94a3b8" font-size="8.5" text-anchor="middle">MOV 275VAC</text>
+  <line x1="320" y1="144" x2="646" y2="144" stroke="#ef4444" stroke-width="2.2"/>
+  <text x="470" y="136" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">AC_L_FUSED</text>
+  <line x1="166" y1="192" x2="200" y2="200" stroke="#60a5fa" stroke-width="2"/>
+  <line x1="320" y1="200" x2="646" y2="200" stroke="#60a5fa" stroke-width="2"/>
+  <text x="470" y="193" fill="#93c5fd" font-size="10" text-anchor="middle">AC_N</text>
+
+  <rect x="646" y="120" width="162" height="96" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="727" y="142" fill="#fcd34d" font-size="12" font-weight="bold" text-anchor="middle">PS1: HLK-PM01</text>
+  <text x="727" y="156" fill="#94a3b8" font-size="9" text-anchor="middle">3000 VAC Isolated</text>
+  <text x="654" y="176" fill="#fca5a5" font-size="9.5">1: AC_L</text>
+  <text x="654" y="198" fill="#93c5fd" font-size="9.5">2: AC_N</text>
+  <text x="800" y="176" fill="#4ade80" font-size="9.5" text-anchor="end">4: +5V</text>
+  <text x="800" y="198" fill="#93c5fd" font-size="9.5" text-anchor="end">3: GND</text>
+
+  <!-- Zero-Cross Detector -->
+  <rect x="380" y="246" width="190" height="68" rx="6" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+  <text x="475" y="266" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">R1, R2: 2× 33kΩ 1W</text>
+  <text x="475" y="284" fill="#e2e8f0" font-size="9.5" text-anchor="middle">AC_L_FUSED → R1 → ZC_L</text>
+  <text x="475" y="300" fill="#e2e8f0" font-size="9.5" text-anchor="middle">AC_N → R2 → ZC_N</text>
+  <line x1="570" y1="280" x2="646" y2="280" stroke="#facc15" stroke-width="2"/>
+
+  <rect x="646" y="236" width="162" height="86" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="727" y="256" fill="#fcd34d" font-size="12" font-weight="bold" text-anchor="middle">U1: H11AA1M</text>
+  <text x="727" y="270" fill="#94a3b8" font-size="9" text-anchor="middle">Zero-Cross (5300VRMS)</text>
+  <text x="654" y="288" fill="#fde047" font-size="9">1:ZC_L  2:ZC_N</text>
+  <text x="800" y="288" fill="#38bdf8" font-size="9" text-anchor="end">5: ZC_OUT</text>
+  <text x="800" y="306" fill="#93c5fd" font-size="9" text-anchor="end">4: GND (3,6: NC)</text>
+
+  <!-- Channel 1: AC Ceiling Fan -->
+  <rect x="38" y="352" width="175" height="92" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="125" y="372" fill="#fca5a5" font-size="11.5" font-weight="bold" text-anchor="middle">CH1 FAN: Q1</text>
+  <text x="125" y="388" fill="#f8fafc" font-size="10" text-anchor="middle">BTA08-600BW (8A)</text>
+  <text x="125" y="405" fill="#94a3b8" font-size="9" text-anchor="middle">1:T1=AC_L_FUSED</text>
+  <text x="125" y="419" fill="#fde047" font-size="9" text-anchor="middle">2:T2=FAN_OUT</text>
+  <text x="125" y="433" fill="#e2e8f0" font-size="9" text-anchor="middle">3:G=FAN_G</text>
+
+  <rect x="255" y="360" width="315" height="74" rx="6" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="412" y="382" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">R3 (360Ω 1W): FAN_OUT ↔ FAN_MT2_R</text>
+  <text x="412" y="404" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">R4 (330Ω 0.5W): FAN_G_R ↔ FAN_G</text>
+  <text x="412" y="422" fill="#94a3b8" font-size="9" text-anchor="middle">Phase-angle speed control (PSC / Ceiling Fan)</text>
+  <line x1="213" y1="396" x2="255" y2="396" stroke="#fb923c" stroke-width="2"/>
+  <line x1="570" y1="396" x2="646" y2="396" stroke="#fb923c" stroke-width="2"/>
+
+  <rect x="646" y="352" width="162" height="88" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="727" y="372" fill="#fcd34d" font-size="11.5" font-weight="bold" text-anchor="middle">U2: MOC3052M</text>
+  <text x="727" y="386" fill="#94a3b8" font-size="8.5" text-anchor="middle">600V Random-Phase</text>
+  <text x="654" y="404" fill="#fdba74" font-size="9">6:MT2_R  4:G_R</text>
+  <text x="800" y="404" fill="#38bdf8" font-size="9" text-anchor="end">1: FAN_LED_A</text>
+  <text x="800" y="422" fill="#93c5fd" font-size="9" text-anchor="end">2: GND (3,5: NC)</text>
+
+  <rect x="858" y="358" width="160" height="72" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="938" y="378" fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle">R5 (180Ω) + R6 (10kΩ)</text>
+  <text x="938" y="396" fill="#e2e8f0" font-size="9" text-anchor="middle">R5: FAN_TRIG→U2.1</text>
+  <text x="938" y="414" fill="#e2e8f0" font-size="9" text-anchor="middle">R6: FAN_TRIG→GND</text>
+  <line x1="808" y1="396" x2="858" y2="396" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Channel 2: Light 1 -->
+  <rect x="38" y="476" width="175" height="92" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="125" y="496" fill="#fca5a5" font-size="11.5" font-weight="bold" text-anchor="middle">CH2 LT1: Q2</text>
+  <text x="125" y="512" fill="#f8fafc" font-size="10" text-anchor="middle">BTA08-600BW (8A)</text>
+  <text x="125" y="529" fill="#94a3b8" font-size="9" text-anchor="middle">1:T1=AC_L_FUSED</text>
+  <text x="125" y="543" fill="#fde047" font-size="9" text-anchor="middle">2:T2=LT1_OUT</text>
+  <text x="125" y="557" fill="#e2e8f0" font-size="9" text-anchor="middle">3:G=LT1_G</text>
+
+  <rect x="255" y="484" width="315" height="74" rx="6" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="412" y="506" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">R7 (360Ω 1W): LT1_OUT ↔ LT1_MT2_R</text>
+  <text x="412" y="528" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">R8 (330Ω 0.5W): LT1_G_R ↔ LT1_G</text>
+  <text x="412" y="546" fill="#94a3b8" font-size="9" text-anchor="middle">Zero-cross SSR light switch (&gt;50W, relay-free!)</text>
+  <line x1="213" y1="520" x2="255" y2="520" stroke="#fb923c" stroke-width="2"/>
+  <line x1="570" y1="520" x2="646" y2="520" stroke="#fb923c" stroke-width="2"/>
+
+  <rect x="646" y="476" width="162" height="88" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="727" y="496" fill="#fcd34d" font-size="11.5" font-weight="bold" text-anchor="middle">U3: MOC3063M</text>
+  <text x="727" y="510" fill="#94a3b8" font-size="8.5" text-anchor="middle">600V Zero-Cross</text>
+  <text x="654" y="528" fill="#fdba74" font-size="9">6:MT2_R  4:G_R</text>
+  <text x="800" y="528" fill="#38bdf8" font-size="9" text-anchor="end">1: LT1_LED_A</text>
+  <text x="800" y="546" fill="#93c5fd" font-size="9" text-anchor="end">2: GND (3,5: NC)</text>
+
+  <rect x="858" y="482" width="160" height="72" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="938" y="502" fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle">R9 (180Ω) + R10 (10kΩ)</text>
+  <text x="938" y="520" fill="#e2e8f0" font-size="9" text-anchor="middle">R9: LT1_TRIG→U3.1</text>
+  <text x="938" y="538" fill="#e2e8f0" font-size="9" text-anchor="middle">R10: LT1_TRIG→GND</text>
+  <line x1="808" y1="520" x2="858" y2="520" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Channel 3: Light 2 -->
+  <rect x="38" y="600" width="175" height="92" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="125" y="620" fill="#fca5a5" font-size="11.5" font-weight="bold" text-anchor="middle">CH3 LT2: Q3</text>
+  <text x="125" y="636" fill="#f8fafc" font-size="10" text-anchor="middle">BTA08-600BW (8A)</text>
+  <text x="125" y="653" fill="#94a3b8" font-size="9" text-anchor="middle">1:T1=AC_L_FUSED</text>
+  <text x="125" y="667" fill="#fde047" font-size="9" text-anchor="middle">2:T2=LT2_OUT</text>
+  <text x="125" y="681" fill="#e2e8f0" font-size="9" text-anchor="middle">3:G=LT2_G</text>
+
+  <rect x="255" y="608" width="315" height="74" rx="6" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="412" y="630" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">R11 (360Ω 1W): LT2_OUT ↔ LT2_MT2_R</text>
+  <text x="412" y="652" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">R12 (330Ω 0.5W): LT2_G_R ↔ LT2_G</text>
+  <text x="412" y="670" fill="#94a3b8" font-size="9" text-anchor="middle">Zero-cross SSR light switch (&gt;50W, relay-free!)</text>
+  <line x1="213" y1="644" x2="255" y2="644" stroke="#fb923c" stroke-width="2"/>
+  <line x1="570" y1="644" x2="646" y2="644" stroke="#fb923c" stroke-width="2"/>
+
+  <rect x="646" y="600" width="162" height="88" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="727" y="620" fill="#fcd34d" font-size="11.5" font-weight="bold" text-anchor="middle">U4: MOC3063M</text>
+  <text x="727" y="634" fill="#94a3b8" font-size="8.5" text-anchor="middle">600V Zero-Cross</text>
+  <text x="654" y="652" fill="#fdba74" font-size="9">6:MT2_R  4:G_R</text>
+  <text x="800" y="652" fill="#38bdf8" font-size="9" text-anchor="end">1: LT2_LED_A</text>
+  <text x="800" y="670" fill="#93c5fd" font-size="9" text-anchor="end">2: GND (3,5: NC)</text>
+
+  <rect x="858" y="606" width="160" height="72" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="938" y="626" fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle">R13 (180Ω) + R14 (10kΩ)</text>
+  <text x="938" y="644" fill="#e2e8f0" font-size="9" text-anchor="middle">R13: LT2_TRIG→U4.1</text>
+  <text x="938" y="662" fill="#e2e8f0" font-size="9" text-anchor="middle">R14: LT2_TRIG→GND</text>
+  <line x1="808" y1="644" x2="858" y2="644" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- J_CTRL: 1x8 SELV Header -->
+  <rect x="1056" y="136" width="186" height="290" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <text x="1149" y="162" fill="#22d3ee" font-size="13" font-weight="bold" text-anchor="middle">J_CTRL (1×8 F)</text>
+  <text x="1149" y="178" fill="#94a3b8" font-size="9" text-anchor="middle">Header-Female-2.54 (C27438)</text>
+  <text x="1072" y="212" fill="#4ade80" font-size="11">1: +5V</text>
+  <text x="1072" y="238" fill="#93c5fd" font-size="11">2: GND</text>
+  <text x="1072" y="264" fill="#fde047" font-size="11">3: ZC_OUT</text>
+  <text x="1072" y="290" fill="#7dd3fc" font-size="11">4: FAN_TRIG</text>
+  <text x="1072" y="316" fill="#7dd3fc" font-size="11">5: LT1_TRIG</text>
+  <text x="1072" y="342" fill="#7dd3fc" font-size="11">6: LT2_TRIG</text>
+  <text x="1072" y="368" fill="#94a3b8" font-size="11">7: 3V3_OPT (NC)</text>
+  <text x="1072" y="394" fill="#94a3b8" font-size="11">8: SPARE (NC)</text>
+  <line x1="808" y1="172" x2="1056" y2="208" stroke="#4ade80" stroke-width="2"/>
+  <line x1="808" y1="280" x2="1056" y2="260" stroke="#fde047" stroke-width="2"/>
+  <line x1="1018" y1="396" x2="1056" y2="286" stroke="#38bdf8" stroke-width="1.6"/>
+  <line x1="1018" y1="520" x2="1056" y2="312" stroke="#38bdf8" stroke-width="1.6"/>
+  <line x1="1018" y1="644" x2="1056" y2="338" stroke="#38bdf8" stroke-width="1.6"/>
+
+  <!-- J2: AC Load Out -->
+  <rect x="1056" y="486" width="186" height="162" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <text x="1149" y="512" fill="#fca5a5" font-size="12.5" font-weight="bold" text-anchor="middle">J2: AC LOAD OUT</text>
+  <text x="1149" y="528" fill="#94a3b8" font-size="9" text-anchor="middle">WJ500V-5.08-4P (HV Side!)</text>
+  <text x="1074" y="558" fill="#fde047" font-size="11">1: FAN_OUT (from Q1)</text>
+  <text x="1074" y="582" fill="#fde047" font-size="11">2: LT1_OUT (from Q2)</text>
+  <text x="1074" y="606" fill="#fde047" font-size="11">3: LT2_OUT (from Q3)</text>
+  <text x="1074" y="630" fill="#93c5fd" font-size="11">4: AC_N (Neutral)</text>
+
+  <!-- Footer -->
+  <rect x="20" y="740" width="1240" height="28" rx="5" fill="#1e293b"/>
+  <text x="36" y="759" fill="#fbbf24" font-size="11">SAFETY: For PSC / ceiling AC fans ONLY on CH1 (NOT BLDC/inverter fans). All 3 channels stay OFF with no MCU plugged into J_CTRL (10kΩ pull-downs R6/R10/R14).</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 933 713" width="933" height="713" style="background:#0b1220;font-family:Consolas,Segoe UI,monospace">
+<text x="44" y="26" fill="#f8fafc" font-size="18" font-weight="bold">ESP32-C3 Matter MINI Rev 2.0 — 65 × 45 mm (63% Smaller!)</text>
+<text x="44" y="44" fill="#94a3b8" font-size="11">Fits Behind Wall Switch Box | ESP32-C3-MINI-1 | HLK-PM01 (3kVAC Iso) | 6.5mm Barrier + Milled Slots | Est. BOM ~$4.78 (1k+)</text>
+<rect x="44.0" y="76.0" width="845.0" height="585.0" rx="8" fill="#0d4f2f" stroke="#22c55e" stroke-width="2.5"/>
+<rect x="44.0" y="76.0" width="455.0" height="585.0" fill="#dc2626" fill-opacity="0.11"/>
+<rect x="499.0" y="76.0" width="84.5" height="585.0" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-dasharray="5,3"/>
+<rect x="720.0" y="102.0" width="169.0" height="169.0" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-dasharray="4,3"/>
+<text x="804.5" y="186.5" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">RF KEEP-OUT</text>
+<rect x="527.6" y="121.5" width="26.0" height="227.5" rx="4" fill="#0b1220" stroke="#facc15" stroke-width="2"/>
+<rect x="527.6" y="394.5" width="26.0" height="221.0" rx="4" fill="#0b1220" stroke="#facc15" stroke-width="2"/>
+<circle cx="83.0" cy="115.0" r="28.6" fill="#ca8a04" fill-opacity="0.75" stroke="#fde047"/>
+<circle cx="83.0" cy="115.0" r="14.3" fill="#0b1220"/>
+<circle cx="850.0" cy="622.0" r="28.6" fill="#ca8a04" fill-opacity="0.75" stroke="#fde047"/>
+<circle cx="850.0" cy="622.0" r="14.3" fill="#0b1220"/>
+<rect x="70.0" y="228.8" width="104.0" height="279.5" rx="3" fill="#1e6b3a" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="122.0" y="371.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">J1</text>
+<rect x="196.8" y="115.0" width="110.5" height="52.0" rx="3" fill="#8c2d19" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="252.0" y="144.0" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">F1</text>
+<rect x="326.8" y="113.7" width="136.5" height="54.6" rx="3" fill="#1d4e89" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="395.0" y="144.0" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">RV1</text>
+<rect x="213.0" y="180.0" width="442.0" height="260.0" rx="3" fill="#20262e" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="434.0" y="313.0" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">PS1</text>
+<rect x="330.0" y="449.1" width="247.0" height="195.0" rx="3" fill="#1a3c6e" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="453.5" y="549.6" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">K1</text>
+<rect x="192.2" y="494.6" width="132.6" height="59.8" rx="3" fill="#262626" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="258.5" y="527.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">Q2</text>
+<rect x="196.8" y="570.0" width="123.5" height="39.0" rx="3" fill="#2b6cb0" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="258.5" y="592.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">R13</text>
+<rect x="196.8" y="612.9" width="123.5" height="39.0" rx="3" fill="#2b6cb0" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="258.5" y="635.4" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">R14</text>
+<rect x="476.9" y="436.8" width="127.4" height="84.5" rx="3" fill="#1f1f1f" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="540.6" y="482.0" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">U2</text>
+<rect x="498.4" y="573.2" width="84.5" height="58.5" rx="3" fill="#1f1f1f" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="540.6" y="605.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">U3</text>
+<rect x="692.7" y="176.1" width="171.6" height="215.8" rx="3" fill="#94a3b8" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="778.5" y="287.0" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">U4</text>
+<rect x="593.2" y="209.2" width="84.5" height="45.5" rx="3" fill="#1a1a1a" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="635.5" y="235.0" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">U1</text>
+<rect x="594.6" y="288.6" width="81.9" height="81.9" rx="3" fill="#1b3b6f" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="635.5" y="332.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">C1</text>
+<rect x="605.6" y="143.6" width="59.8" height="33.8" rx="3" fill="#1a1a1a" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="635.5" y="163.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">D1</text>
+<rect x="616.6" y="442.6" width="37.7" height="20.8" rx="3" fill="#1a1a1a" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="635.5" y="456.0" fill="#f8fafc" font-size="8" font-weight="bold" text-anchor="middle">Q1</text>
+<rect x="619.2" y="496.6" width="32.5" height="16.9" rx="3" fill="#1a1a1a" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="635.5" y="508.0" fill="#f8fafc" font-size="8" font-weight="bold" text-anchor="middle">D4</text>
+<rect x="722.6" y="447.2" width="20.8" height="11.7" rx="3" fill="#2563eb" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="733.0" y="456.0" fill="#f8fafc" font-size="8" font-weight="bold" text-anchor="middle">LED1</text>
+<rect x="694.0" y="568.7" width="156.0" height="41.6" rx="3" fill="#ca8a04" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="772.0" y="592.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">P1</text>
+<rect x="720.0" y="492.0" width="104.0" height="39.0" rx="3" fill="#0284c7" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="772.0" y="514.5" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">P2</text>
+<rect x="669.3" y="437.4" width="49.4" height="31.2" rx="3" fill="#1c1c1c" fill-opacity="0.88" stroke="#f8fafc" stroke-width="1"/>
+<text x="694.0" y="456.0" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">R_PACK</text>
+</svg>

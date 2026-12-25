@@ -1,0 +1,12 @@
+Ref,Value,MPN / Module,Footprint,Description,Est India Price (INR)
+J1,5-12V_IN,WJ500V-5.08-2P,TB_5.08_2P,5-12V DC Input (+/-),₹15
+J2,RLY_OUT_3P,WJ500V-5.08-3P,TB_5.08_3P,SPDT Relay Out (COM/NO/NC),₹20
+D1,1N5819,1N5819_DO41,DO-41_P7.62,Reverse-Polarity Schottky (THT),₹3
+U1,MINI360_BUCK,Mini-360_MP2307,Module_4P_THT,4.75-23V->3.3V/5V THT Buck Mod,₹45
+K1,HF3FF_3V/5V,HF3FF/003-1ZS,Relay_THT_10A,10A 250VAC SPDT Relay (3V coil),₹42
+R1,1K_0.25W,CFR-25JB-52-1K,R_Axial_P7.62,Base Resistor (IO4 -> Q1),₹1
+R2,10K_0.25W,CFR-25JB-52-10K,R_Axial_P7.62,Default-OFF Pull-Down (IO4->GND),₹1
+Q1,BC547B,BC547B_TO92,TO-92_Inline,NPN Relay Driver (Easy TO-92!),₹3
+D2,1N4007,1N4007_DO41,DO-41_P7.62,Relay Flyback Diode (THT),₹2
+U3,ESP32-C3_SM,ESP32-C3_SuperMini,Hdr_2x8_2.54,Plug-in Dev Board (USB-C+BLE+WiFi),₹240
+J3,GPIO_1x6,PinHdr_1x06_2.54,Hdr_1x06_2.54,Spare GPIOs: IO0/1/5/6/7/10,₹5

@@ -1,0 +1,9 @@
+M48
+; Mini Rev 2.0 Drill File
+METRIC,TZ
+T1C2.200
+%
+T1
+X3.000Y42.000
+X62.000Y3.000
+M30
